@@ -95,7 +95,7 @@
       if (text === '' || text === '\n') {
         if (astStore.ast.chapters[chapterIndex]?.blocks.length > 1) {
           e.preventDefault();
-          astStore.deleteBlock(chapterIndex, bIdx);
+          deleteThisBlock();
           setTimeout(() => onFocusPrev(bIdx), 10);
         }
       }
@@ -143,6 +143,27 @@
   function selectOrnament(ornament: string) {
     astStore.updateBlock(chapterIndex, bIdx, { ornament }, false);
     showOrnamentPicker = false;
+  }
+
+  function deleteThisBlock() {
+    if (astStore.ast.chapters[chapterIndex]?.blocks.length > 1) {
+      astStore.deleteBlock(chapterIndex, bIdx);
+    } else {
+      // Clear content if it's the only remaining block
+      astStore.updateBlock(chapterIndex, bIdx, { text: '', type: 'paragraph' }, false);
+      if (editableEl) editableEl.innerHTML = '';
+    }
+  }
+
+  function duplicateThisBlock() {
+    const serialized = JSON.stringify(block);
+    const copy = JSON.parse(serialized);
+    astStore.saveSnapshot();
+    const ch = astStore.ast.chapters[chapterIndex];
+    if (ch) {
+      ch.blocks.splice(bIdx + 1, 0, copy);
+      uiStore.showToast('Block duplicated', 'info');
+    }
   }
 </script>
 
@@ -324,6 +345,24 @@
       </div>
     {/if}
   </div>
+
+  <!-- Subtle Block Actions (Hover Triggered) -->
+  <div class="block-actions-gutter">
+    <button
+      class="subtle-action-btn"
+      onclick={duplicateThisBlock}
+      title="Duplicate block"
+    >
+      <i class="ti ti-copy"></i>
+    </button>
+    <button
+      class="subtle-action-btn delete-btn"
+      onclick={deleteThisBlock}
+      title="Delete block (Backspace/Del)"
+    >
+      <i class="ti ti-trash"></i>
+    </button>
+  </div>
 </div>
 
 <style>
@@ -331,14 +370,19 @@
     position: relative;
     display: flex;
     align-items: flex-start;
-    gap: 10px;
-    padding: 3px 0;
+    gap: 8px;
+    padding: 4px 0;
     border-radius: 4px;
     transition: all 0.12s ease;
   }
 
-  .block-node-wrap:hover .gutter-handle {
-    opacity: 0.7;
+  .block-node-wrap:hover .gutter-handle,
+  .block-node-wrap:hover .block-actions-gutter {
+    opacity: 0.75;
+  }
+
+  .block-node-wrap.selected {
+    background: rgba(197, 160, 89, 0.02);
   }
 
   .block-node-wrap.drop-top {
@@ -670,5 +714,40 @@
     outline: none;
     resize: none;
     font-style: italic;
+  }
+
+  /* Subtle Gutter Actions */
+  .block-actions-gutter {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+    margin-top: 4px;
+  }
+
+  .subtle-action-btn {
+    width: 22px;
+    height: 22px;
+    border: none;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.12s ease;
+  }
+
+  .subtle-action-btn:hover {
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .subtle-action-btn.delete-btn:hover {
+    color: var(--danger);
+    background: rgba(239, 68, 68, 0.15);
   }
 </style>

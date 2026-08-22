@@ -305,9 +305,10 @@
     flex: 1;
     overflow-y: auto;
     overflow-x: hidden;
-    padding: 30px 20px;
+    padding: 36px 20px 140px 20px;
     display: flex;
     justify-content: center;
+    align-items: flex-start;
     scroll-behavior: smooth;
   }
 
@@ -318,11 +319,12 @@
     border: 1px solid var(--border-color);
     border-radius: 8px;
     box-shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
-    padding: 40px 48px;
+    padding: 40px 48px 60px 48px;
     display: flex;
     flex-direction: column;
     gap: 8px;
     min-height: 80vh;
+    height: fit-content;
     box-sizing: border-box;
   }
 
