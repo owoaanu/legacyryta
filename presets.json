@@ -1,0 +1,17 @@
+{
+  "premium_design": {
+    "preset": "premium_design",
+    "paper_size": "a5",
+    "margin_top": 0.8,
+    "margin_bottom": 0.8,
+    "margin_left": 0.8,
+    "margin_right": 0.8,
+    "gutter": 0.125,
+    "font_body": "Garamond",
+    "font_headings": "Georgia",
+    "primary_color": "#0b0f19",
+    "secondary_color": "#4f46e5",
+    "heading_numbering_top": "none",
+    "heading_numbering_sub": "none"
+  }
+}

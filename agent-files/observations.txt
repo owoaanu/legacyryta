@@ -1,0 +1,60 @@
+Note the scroll issue has been fixed.
+
+The Print edition of the pdf is not correctly ordering the Chapter header such that on the first page of chpater two the header is still the Topic of chapter one.
+
+I actually prefer that on the first page of each chapter the header is not visible so as to make the first page of the chapter unique.
+
+
+On the preview:
+The preview is much better than before thanks to you.
+
+However, I noticed a placeholder [Add Subtitle] below heac chapter title. Please remove it, let the previw be a real preview of wahat will be produced eventually
+
+In the preview, let the bootm margin be respected and also let the page numbers be respected, so that the content of the page will not overlap with it
+
+In the preview: the page numbering for each chapter starts from 1. But let it be a continuation of the chapter before it.
+
+
+For the Structure of the Output pdf:
+I want use to have options for custom pages, such that if the markdown has a preface content, it will be a preface page(s)
+If it has an introduction content, it will be an introduction page(s)
+If it has a foreward content, it will be a foreward page(s)
+If it has a note page(s), it will be a note page(s)
+If it has a dedication, it will be a dedication page(s)
+If it has an appendix content, it will be an appendix page(s)
+If it has a bibliography, it will be a bibliography page(s)
+
+Also if it doesn't have these by default, in the studio gui, the user should be able to add those custom pages if wanted.
+
+The custom pages should be ordered as the user decides
+
+
+Also let every other pages before chapter one be in roman numerals and every other pages after chapter one be in arabic numerals.
+also let the auto generated Table of content page adapt to that. 
+
+
+How do you suggest we handle Tables in the inout document, Markdown or docx?
+
+
+I want us to include a feature for Adding Book cover and Optional Back cover designs
+
+The book cover and back cover must strictly adhere to the page size constaint in the properties of the book in the studio
+Hence make the book cover croppable when add it.
+
+Feature I'd love:
+1. A dropdown setting button for each chapter in the editor pane to 
+    Add subtitle, Add chapter Author, add Heading image.
+
+2. I also want us to have a feature where the User can decide to use dropcap for the first letter of each chapter.
+
+3. I also want use to be able to add a title page with the follwoing details (all fields should be optional to the taste of the user)
+    title
+    subtitle
+    Series name (optional)
+    Author(s) Firstname, middle name(S), Lastname
+    series number (optional)
+    Publisher's logo (optional)
+    ISBN (for E-Copy and also for Print copy)
+    Edition (for Print copy)
+    Copyright year and holder (for Print copy)
+    

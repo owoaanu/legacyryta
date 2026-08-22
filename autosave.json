@@ -1,0 +1,2190 @@
+{
+  "metadata": {
+    "title": "Trial",
+    "subtitle": null,
+    "author": "edsu-dev",
+    "publisher": null,
+    "language": "en",
+    "keywords": [],
+    "isbn_print": null,
+    "isbn_ecopy": null,
+    "edition": null,
+    "copyright_year": null,
+    "copyright_holder": null,
+    "publisher_logo": null,
+    "series_name": null,
+    "series_number": null,
+    "cover_image": null,
+    "back_cover_image": null,
+    "description": null,
+    "rights": null
+  },
+  "styling": {
+    "preset": "dramatic",
+    "paper_size": "6x9",
+    "margin_top": 0.875,
+    "margin_bottom": 0.875,
+    "margin_left": 0.875,
+    "margin_right": 0.875,
+    "gutter": 0.125,
+    "font_body": "Cardo",
+    "font_headings": "Cinzel",
+    "font_size_body": 11.0,
+    "font_size_headings": 22.0,
+    "font_size_header": 9.0,
+    "font_size_footer": 10.0,
+    "font_size_title": 30.0,
+    "font_size_subtitle": 16.0,
+    "font_size_author": 16.0,
+    "font_size_publisher": 12.0,
+    "font_size_chapter_title": 22.0,
+    "font_size_chapter_number": 14.0,
+    "font_size_chapter_subtitle": 12.0,
+    "primary_color": "#311B92",
+    "secondary_color": "#512DA8",
+    "page_numbering_style": "split",
+    "page_numbering_front_matter": "roman",
+    "page_numbering_body": "arabic",
+    "page_numbering_start": 1,
+    "page_number_position": "top_center",
+    "heading_numbering_top": "arabic",
+    "heading_numbering_sub": "none",
+    "use_dropcap_globally": true,
+    "font_dropcap": "Cinzel",
+    "line_height": 0.65,
+    "paragraph_indent": 1.5,
+    "paragraph_spacing": 0.0,
+    "text_alignment": "justify",
+    "scene_break_style": "ornament",
+    "scene_break_ornament": "🎭",
+    "chapter_opening_style": "plain",
+    "first_paragraph_style": "normal",
+    "header_content_verso": "title",
+    "header_content_recto": "chapter"
+  },
+  "chapters": [
+    {
+      "title": "Preface",
+      "subtitle": "",
+      "section_type": "title_page",
+      "author": null,
+      "heading_image": null,
+      "use_dropcap": false,
+      "template_id": "default",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Write your section contents here...",
+          "runs": [
+            {
+              "text": "Write your section contents here...",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        }
+      ],
+      "align": null,
+      "line_height": null
+    },
+    {
+      "title": "Preface",
+      "subtitle": "",
+      "section_type": "toc",
+      "author": null,
+      "heading_image": null,
+      "use_dropcap": false,
+      "template_id": "default",
+      "blocks": [],
+      "align": null,
+      "line_height": null
+    },
+    {
+      "title": "Series Description",
+      "subtitle": null,
+      "section_type": "part",
+      "author": null,
+      "heading_image": null,
+      "use_dropcap": false,
+      "template_id": "default",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Academic excellence is not merely about achieving high grades, winning awards, or outperforming others. For the God-first generation, academic excellence is a way of honoring God with the mind, faithfully stewarding opportunities, and preparing for meaningful service in the world. This 7-part series helps students understand that learning is spiritual, discipline is powerful, diligence is honorable, and wisdom is greater than mere intelligence.",
+          "runs": [
+            {
+              "text": "Academic excellence is not merely about achieving high grades, winning awards, or outperforming others. For the God-first generation, academic excellence is a way of honoring God with the mind, faithfully stewarding opportunities, and preparing for meaningful service in the world. This 7-part series helps students understand that learning is spiritual, discipline is powerful, diligence is honorable, and wisdom is greater than mere intelligence.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        }
+      ],
+      "align": null,
+      "line_height": null
+    },
+    {
+      "title": "Academic Excellence Begins with a God-First Mindset",
+      "subtitle": null,
+      "section_type": "chapter",
+      "author": null,
+      "heading_image": null,
+      "use_dropcap": false,
+      "template_id": "default",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Many students desire academic success, but not every student understands the foundation of true excellence. For the God-first student, academic excellence does not begin with textbooks, classrooms, examinations, or certificates. It begins with a mindset that places God at the center of learning.",
+          "runs": [
+            {
+              "text": "Many students desire academic success, but not every student understands the foundation of true excellence. For the God-first student, academic excellence does not begin with textbooks, classrooms, examinations, or certificates. It begins with a mindset that places God at the center of learning.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "The Bible says, “The fear of the LORD is the beginning of knowledge” (Proverbs 1:7). This means that knowledge without reverence for God can become prideful, empty, or dangerous. A student may be brilliant and still be foolish if learning does not produce humility, discipline, wisdom, and godly character. True excellence begins when a young person realizes that the mind is a gift from God and must be trained, guarded, and used for His glory.",
+          "runs": [
+            {
+              "text": "The Bible says, “The fear of the LORD is the beginning of knowledge” (Proverbs 1:7). This means that knowledge without reverence for God can become prideful, empty, or dangerous. A student may be brilliant and still be foolish if learning does not produce humility, discipline, wisdom, and godly character. True excellence begins when a young person realizes that the mind is a gift from God and must be trained, guarded, and used for His glory.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "A God-first student does not study merely to impress people. Such a student studies because every opportunity to learn is also an opportunity to grow, serve, and prepare for purpose. School is not just a place to pass exams; it is a training ground for responsibility. Assignments, tests, projects, presentations, and research papers are not punishments. They are tools that help shape patience, focus, orderliness, critical thinking, and perseverance.",
+          "runs": [
+            {
+              "text": "A God-first student does not study merely to impress people. Such a student studies because every opportunity to learn is also an opportunity to grow, serve, and prepare for purpose. School is not just a place to pass exams; it is a training ground for responsibility. Assignments, tests, projects, presentations, and research papers are not punishments. They are tools that help shape patience, focus, orderliness, critical thinking, and perseverance.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "This mindset changes everything. When God is first, laziness becomes unacceptable because it wastes divine opportunity. Cheating becomes unacceptable because it corrupts character. Carelessness becomes unacceptable because it dishonors stewardship. Pride becomes unacceptable because every ability is received, not self-created.",
+          "runs": [
+            {
+              "text": "This mindset changes everything. When God is first, laziness becomes unacceptable because it wastes divine opportunity. Cheating becomes unacceptable because it corrupts character. Carelessness becomes unacceptable because it dishonors stewardship. Pride becomes unacceptable because every ability is received, not self-created.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Academic excellence, then, is not just about performance. It is about becoming the kind of person God can trust with knowledge, influence, and responsibility. The question is not only, “What grade did I get?” but also, “What kind of person am I becoming through my learning?”",
+          "runs": [
+            {
+              "text": "Academic excellence, then, is not just about performance. It is about becoming the kind of person God can trust with knowledge, influence, and responsibility. The question is not only, “What grade did I get?” but also, “What kind of person am I becoming through my learning?”",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Students who want to excel must first settle this truth: my education is part of my stewardship before God. My books, teachers, classes, and opportunities are not accidental. I must treat them with seriousness, gratitude, and discipline.",
+          "runs": [
+            {
+              "text": "Students who want to excel must first settle this truth: my education is part of my stewardship before God. My books, teachers, classes, and opportunities are not accidental. I must treat them with seriousness, gratitude, and discipline.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "quote",
+          "text": "Reflection:<br/>Do I see my education as a burden, a competition, or a gift from God?<br/>Prayer:<br/>Lord, help me to honor You with my mind. Give me a humble, disciplined, and teachable heart. Let my education become a tool for purpose, service, and Your glory. I ask in Jesus name,  Amen.",
+          "runs": [
+            {
+              "text": "Reflection:",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            },
+            {
+              "text": "Do I see my education as a burden, a competition, or a gift from God?",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            },
+            {
+              "text": "Prayer:",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            },
+            {
+              "text": "Lord, help me to honor You with my mind. Give me a humble, disciplined, and teachable heart. Let my education become a tool for purpose, service, and Your glory. I ask in Jesus name,  Amen.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "author": null,
+          "children": []
+        }
+      ],
+      "align": null,
+      "line_height": null
+    },
+    {
+      "title": "Diligence Is Better Than Wishful Thinking",
+      "subtitle": null,
+      "section_type": "chapter",
+      "author": null,
+      "heading_image": null,
+      "use_dropcap": true,
+      "template_id": "default",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Many students want excellent results, but fewer are willing to practice the daily discipline that produces them. It is easy to say, “I want to succeed.” It is harder to wake up early, revise consistently, attend classes faithfully, complete assignments on time, ask questions, and resist distractions.",
+          "runs": [
+            {
+              "text": "Many students want excellent results, but fewer are willing to practice the daily discipline that produces them. It is easy to say, “I want to succeed.” It is harder to wake up early, revise consistently, attend classes faithfully, complete assignments on time, ask questions, and resist distractions.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "The Bible says, “The hand of the diligent shall bear rule: but the slothful shall be under tribute” (Proverbs 12:24). Diligence is one of the major differences between desire and achievement. A student may be intelligent, but without diligence, intelligence becomes wasted potential. Another student may not appear naturally brilliant, but through consistency, focus, and disciplined effort, such a student can rise above expectations.",
+          "runs": [
+            {
+              "text": "The Bible says, “The hand of the diligent shall bear rule: but the slothful shall be under tribute” (Proverbs 12:24). Diligence is one of the major differences between desire and achievement. A student may be intelligent, but without diligence, intelligence becomes wasted potential. Another student may not appear naturally brilliant, but through consistency, focus, and disciplined effort, such a student can rise above expectations.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Diligence means doing what needs to be done even when motivation is low. It means refusing to live by excuses. It means understanding that excellence is usually built quietly before it is celebrated publicly. The student who performs well in examinations often did not start preparing the night before the exam. Their result is the harvest of many small acts of faithfulness.",
+          "runs": [
+            {
+              "text": "Diligence means doing what needs to be done even when motivation is low. It means refusing to live by excuses. It means understanding that excellence is usually built quietly before it is celebrated publicly. The student who performs well in examinations often did not start preparing the night before the exam. Their result is the harvest of many small acts of faithfulness.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "A God-first student must be careful not to confuse prayer with irresponsibility. Prayer is powerful, but prayer was never meant to replace diligence. Asking God for success while refusing to study is not faith; it is presumption. God blesses effort. He gives wisdom. He strengthens the weak. He opens doors. But He also expects us to use the time, mind, resources, and opportunities He has given.",
+          "runs": [
+            {
+              "text": "A God-first student must be careful not to confuse prayer with irresponsibility. Prayer is powerful, but prayer was never meant to replace diligence. Asking God for success while refusing to study is not faith; it is presumption. God blesses effort. He gives wisdom. He strengthens the weak. He opens doors. But He also expects us to use the time, mind, resources, and opportunities He has given.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Diligence also means learning how to manage time. Many students do not fail because they lack intelligence; they fail because they mismanage attention. Hours are lost to endless scrolling, unplanned conversations, entertainment, procrastination, and poor sleep habits. A diligent student learns to say no to what weakens focus and yes to what strengthens purpose.",
+          "runs": [
+            {
+              "text": "Diligence also means learning how to manage time. Many students do not fail because they lack intelligence; they fail because they mismanage attention. Hours are lost to endless scrolling, unplanned conversations, entertainment, procrastination, and poor sleep habits. A diligent student learns to say no to what weakens focus and yes to what strengthens purpose.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Academic excellence is not magic. It is often the result of repeated obedience to simple principles: attend, listen, read, revise, practice, ask, rest, and repeat.",
+          "runs": [
+            {
+              "text": "Academic excellence is not magic. It is often the result of repeated obedience to simple principles: attend, listen, read, revise, practice, ask, rest, and repeat.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "quote",
+          "text": "Reflection:\n> What is one academic habit I need to stop delaying?<br/>Prayer:\n> Lord, deliver me from laziness, excuses, and empty wishes. Teach me diligence. Help me to do my part faithfully while trusting You for strength and wisdom. I ask in Jesus name, Amen.",
+          "runs": [
+            {
+              "text": "Reflection:\n> What is one academic habit I need to stop delaying?",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            },
+            {
+              "text": "Prayer:\n> Lord, deliver me from laziness, excuses, and empty wishes. Teach me diligence. Help me to do my part faithfully while trusting You for strength and wisdom. I ask in Jesus name, Amen.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "author": null,
+          "children": []
+        }
+      ],
+      "align": null,
+      "line_height": null
+    },
+    {
+      "title": "Integrity Matters More Than Grades",
+      "subtitle": null,
+      "section_type": "chapter",
+      "author": null,
+      "heading_image": null,
+      "use_dropcap": true,
+      "template_id": "default",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "In many academic environments, students are under pressure to succeed at any cost. Some cheat in exams. Some copy assignments. Some pay others to do their work. Some lie about their efforts. Some manipulate teachers or classmates. The world may call this survival, but God calls His children to integrity.",
+          "runs": [
+            {
+              "text": "In many academic environments, students are under pressure to succeed at any cost. Some cheat in exams. Some copy assignments. Some pay others to do their work. Some lie about their efforts. Some manipulate teachers or classmates. The world may call this survival, but God calls His children to integrity.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "The Bible says, “A false balance is abomination to the LORD: but a just weight is his delight” (Proverbs 11:1). This principle applies beyond business transactions. It applies to schoolwork, examinations, research, reports, and every academic responsibility. God is not only interested in the result a student brings home; He is also interested in how the result was obtained.",
+          "runs": [
+            {
+              "text": "The Bible says, “A false balance is abomination to the LORD: but a just weight is his delight” (Proverbs 11:1). This principle applies beyond business transactions. It applies to schoolwork, examinations, research, reports, and every academic responsibility. God is not only interested in the result a student brings home; He is also interested in how the result was obtained.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "A dishonest A is not better than an honest C. This does not mean students should settle for poor performance. It means that performance must never be separated from character. When students cheat, they may gain marks, but they lose something deeper: confidence, discipline, truthfulness, and spiritual sensitivity. They train themselves to depend on shortcuts instead of growth.",
+          "runs": [
+            {
+              "text": "A dishonest A is not better than an honest C. This does not mean students should settle for poor performance. It means that performance must never be separated from character. When students cheat, they may gain marks, but they lose something deeper: confidence, discipline, truthfulness, and spiritual sensitivity. They train themselves to depend on shortcuts instead of growth.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Academic integrity teaches students to respect truth. It also prepares them for leadership. A student who cheats in school may later cheat in the workplace, ministry, marriage, business, or public office. Small compromises can become large patterns. That is why integrity must be built early.",
+          "runs": [
+            {
+              "text": "Academic integrity teaches students to respect truth. It also prepares them for leadership. A student who cheats in school may later cheat in the workplace, ministry, marriage, business, or public office. Small compromises can become large patterns. That is why integrity must be built early.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "For the God-first generation, excellence must never be reduced to visible achievement. Godly excellence includes honesty, responsibility, humility, and courage. It takes courage to refuse malpractice when others are doing it. It takes courage to submit original work when copying seems easier. It takes courage to admit weakness and seek help instead of pretending.",
+          "runs": [
+            {
+              "text": "For the God-first generation, excellence must never be reduced to visible achievement. Godly excellence includes honesty, responsibility, humility, and courage. It takes courage to refuse malpractice when others are doing it. It takes courage to submit original work when copying seems easier. It takes courage to admit weakness and seek help instead of pretending.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "The student of integrity may not always be the loudest or most celebrated, but such a student is building a life that can stand. Grades may open doors, but character determines whether a person can be trusted after entering those doors.",
+          "runs": [
+            {
+              "text": "The student of integrity may not always be the loudest or most celebrated, but such a student is building a life that can stand. Grades may open doors, but character determines whether a person can be trusted after entering those doors.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "quote",
+          "text": "Reflection:\n> Am I pursuing academic success in a way that honors God?<br/>Prayer:\n> Lord, give me the courage to choose integrity over shortcuts. Help me to value truth more than applause and character more than temporary success. I ask in Jesus name, Amen.",
+          "runs": [
+            {
+              "text": "Reflection:\n> Am I pursuing academic success in a way that honors God?",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            },
+            {
+              "text": "Prayer:\n> Lord, give me the courage to choose integrity over shortcuts. Help me to value truth more than applause and character more than temporary success. I ask in Jesus name, Amen.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "author": null,
+          "children": []
+        }
+      ],
+      "align": null,
+      "line_height": null
+    },
+    {
+      "title": "Discipline Turns Potential into Performance",
+      "subtitle": null,
+      "section_type": "chapter",
+      "author": null,
+      "heading_image": null,
+      "use_dropcap": false,
+      "template_id": "default",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Many young people have potential, but potential alone is not enough. Potential is what could happen. Discipline is what helps it happen. A student may be gifted, talented, creative, and intelligent, but without discipline, those gifts may remain underdeveloped.",
+          "runs": [
+            {
+              "text": "Many young people have potential, but potential alone is not enough. Potential is what could happen. Discipline is what helps it happen. A student may be gifted, talented, creative, and intelligent, but without discipline, those gifts may remain underdeveloped.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Paul writes, “Every man that striveth for the mastery is temperate in all things” (1 Corinthians 9:25). Though Paul was speaking with an athletic image, the principle applies to learning. Anyone who wants to excel must learn self-control. Academic excellence requires the ability to regulate habits, emotions, appetites, time, and attention.",
+          "runs": [
+            {
+              "text": "Paul writes, “Every man that striveth for the mastery is temperate in all things” (1 Corinthians 9:25). Though Paul was speaking with an athletic image, the principle applies to learning. Anyone who wants to excel must learn self-control. Academic excellence requires the ability to regulate habits, emotions, appetites, time, and attention.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Discipline is not punishment. Discipline is training. It is the structure that protects purpose. A disciplined student does not wait until everything feels convenient. Such a student creates routines that make growth possible. They know when to study, when to rest, when to ask for help, when to turn off the phone, and when to avoid unnecessary conversations.",
+          "runs": [
+            {
+              "text": "Discipline is not punishment. Discipline is training. It is the structure that protects purpose. A disciplined student does not wait until everything feels convenient. Such a student creates routines that make growth possible. They know when to study, when to rest, when to ask for help, when to turn off the phone, and when to avoid unnecessary conversations.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "One of the greatest enemies of discipline today is distraction. Many students are not lazy in the traditional sense; they are simply distracted. Their attention is constantly divided between schoolwork, social media, entertainment, chats, trends, and other people’s opinions. But divided attention produces shallow learning. Deep learning requires focus.",
+          "runs": [
+            {
+              "text": "One of the greatest enemies of discipline today is distraction. Many students are not lazy in the traditional sense; they are simply distracted. Their attention is constantly divided between schoolwork, social media, entertainment, chats, trends, and other people’s opinions. But divided attention produces shallow learning. Deep learning requires focus.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Discipline also includes emotional control. Some students give up too quickly when a subject is difficult. Others become discouraged after one poor result. But discipline says, “I may not understand this yet, but I will keep learning.” A disciplined student does not treat difficulty as a sign of failure. Difficulty is often part of mastery.",
+          "runs": [
+            {
+              "text": "Discipline also includes emotional control. Some students give up too quickly when a subject is difficult. Others become discouraged after one poor result. But discipline says, “I may not understand this yet, but I will keep learning.” A disciplined student does not treat difficulty as a sign of failure. Difficulty is often part of mastery.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "The God-first student must understand that discipline is spiritual. A life without self-control becomes vulnerable to every pressure. But a disciplined life becomes useful, stable, and fruitful. God can use disciplined students because they are not ruled by every feeling or distraction.",
+          "runs": [
+            {
+              "text": "The God-first student must understand that discipline is spiritual. A life without self-control becomes vulnerable to every pressure. But a disciplined life becomes useful, stable, and fruitful. God can use disciplined students because they are not ruled by every feeling or distraction.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Potential may attract attention, but discipline produces results.",
+          "runs": [
+            {
+              "text": "Potential may attract attention, but discipline produces results.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "quote",
+          "text": "Reflection:\n> What distraction is currently weakening my academic discipline?<br/>Prayer:\n> Lord, train my heart to love discipline. Help me to control my time, attention, emotions, and habits so that my potential will not be wasted. I ask in Jesus name, Amen.",
+          "runs": [
+            {
+              "text": "Reflection:\n> What distraction is currently weakening my academic discipline?",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            },
+            {
+              "text": "Prayer:\n> Lord, train my heart to love discipline. Help me to control my time, attention, emotions, and habits so that my potential will not be wasted. I ask in Jesus name, Amen.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "author": null,
+          "children": []
+        }
+      ],
+      "align": null,
+      "line_height": null
+    },
+    {
+      "title": "Excellence Requires Teachability",
+      "subtitle": null,
+      "section_type": "chapter",
+      "author": null,
+      "heading_image": null,
+      "use_dropcap": false,
+      "template_id": "default",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "One mark of a wise student is teachability. A teachable student is not someone who knows nothing. A teachable student is willing to learn, unlearn, ask questions, receive correction, and grow.",
+          "runs": [
+            {
+              "text": "One mark of a wise student is teachability. A teachable student is not someone who knows nothing. A teachable student is willing to learn, unlearn, ask questions, receive correction, and grow.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "The Bible says, “Give instruction to a wise man, and he will be yet wiser” (Proverbs 9:9). This is powerful because it shows that wisdom does not reject instruction. Wisdom welcomes it. Foolishness resists correction, but wisdom grows through correction.",
+          "runs": [
+            {
+              "text": "The Bible says, “Give instruction to a wise man, and he will be yet wiser” (Proverbs 9:9). This is powerful because it shows that wisdom does not reject instruction. Wisdom welcomes it. Foolishness resists correction, but wisdom grows through correction.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Some students struggle academically not because they lack ability, but because they are not teachable. They do not listen carefully in class. They are ashamed to ask questions. They become defensive when corrected. They blame teachers, parents, classmates, or circumstances without examining their own habits. They want results, but they resist the process that produces results.",
+          "runs": [
+            {
+              "text": "Some students struggle academically not because they lack ability, but because they are not teachable. They do not listen carefully in class. They are ashamed to ask questions. They become defensive when corrected. They blame teachers, parents, classmates, or circumstances without examining their own habits. They want results, but they resist the process that produces results.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Teachability begins with humility. A humble student understands that not knowing something is not a disgrace. Refusing to learn is the real problem. Every excellent person was once a beginner. The best students are not always those who understand everything immediately; they are often those who keep asking, practicing, revising, and improving.",
+          "runs": [
+            {
+              "text": "Teachability begins with humility. A humble student understands that not knowing something is not a disgrace. Refusing to learn is the real problem. Every excellent person was once a beginner. The best students are not always those who understand everything immediately; they are often those who keep asking, practicing, revising, and improving.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Teachability also requires respect for teachers and mentors. This does not mean every teacher is perfect. It means that students must learn to receive what is useful, ask thoughtful questions, and maintain a respectful attitude. A proud student can sit in a good class and gain little. A teachable student can find wisdom even in ordinary instruction.",
+          "runs": [
+            {
+              "text": "Teachability also requires respect for teachers and mentors. This does not mean every teacher is perfect. It means that students must learn to receive what is useful, ask thoughtful questions, and maintain a respectful attitude. A proud student can sit in a good class and gain little. A teachable student can find wisdom even in ordinary instruction.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Parents and mentors also matter. Sometimes young people reject guidance because they want independence. But independence without wisdom can become dangerous. God often places people around us to help us see what we cannot see yet.",
+          "runs": [
+            {
+              "text": "Parents and mentors also matter. Sometimes young people reject guidance because they want independence. But independence without wisdom can become dangerous. God often places people around us to help us see what we cannot see yet.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Academic excellence grows faster when students remain teachable. The student who can receive correction today will become stronger tomorrow.",
+          "runs": [
+            {
+              "text": "Academic excellence grows faster when students remain teachable. The student who can receive correction today will become stronger tomorrow.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "quote",
+          "text": "Reflection:\n> How do I respond when I am corrected?<br/>Prayer:\n> Lord, give me a teachable spirit. Remove pride from my heart. Help me to learn from teachers, parents, mentors, books, mistakes, and every opportunity You provide. I ask in Jesus name, Amen.",
+          "runs": [
+            {
+              "text": "Reflection:\n> How do I respond when I am corrected?",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            },
+            {
+              "text": "Prayer:\n> Lord, give me a teachable spirit. Remove pride from my heart. Help me to learn from teachers, parents, mentors, books, mistakes, and every opportunity You provide. I ask in Jesus name, Amen.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "author": null,
+          "children": []
+        }
+      ],
+      "align": null,
+      "line_height": null
+    },
+    {
+      "title": "Failure Is Not the End of Your Story",
+      "subtitle": null,
+      "section_type": "chapter",
+      "author": "John",
+      "heading_image": null,
+      "use_dropcap": false,
+      "template_id": "default",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Almost every serious student will face disappointment at some point. It may be a failed test, a poor grade, a rejected application, a lost opportunity, or a subject that feels too difficult. When this happens, the question is not only, “Why did I fail?” but “How will I respond?”",
+          "runs": [
+            {
+              "text": "Almost every serious student will face disappointment at some point. It may be a failed test, a poor grade, a rejected application, a lost opportunity, or a subject that feels too difficult. When this happens, the question is not only, “Why did I fail?” but “How will I respond?”",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Failure can be painful, but it does not have to be final. The Bible says, “For a just man falleth seven times, and riseth up again” (Proverbs 24:16). This verse reminds us that falling is not the same as being finished. What matters is whether we rise with humility, wisdom, and renewed discipline.",
+          "runs": [
+            {
+              "text": "Failure can be painful, but it does not have to be final. The Bible says, “For a just man falleth seven times, and riseth up again” (Proverbs 24:16). This verse reminds us that falling is not the same as being finished. What matters is whether we rise with humility, wisdom, and renewed discipline.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Some students allow failure to define them. They say, “I am not intelligent,” “I can never pass this subject,” or “There is no hope for me.” These statements may feel true in a moment of pain, but they are not the full truth. A poor result is feedback, not a permanent identity. It may reveal weak preparation, poor strategy, lack of understanding, distraction, anxiety, or insufficient practice. Once the cause is identified, growth becomes possible.",
+          "runs": [
+            {
+              "text": "Some students allow failure to define them. They say, “I am not intelligent,” “I can never pass this subject,” or “There is no hope for me.” These statements may feel true in a moment of pain, but they are not the full truth. A poor result is feedback, not a permanent identity. It may reveal weak preparation, poor strategy, lack of understanding, distraction, anxiety, or insufficient practice. Once the cause is identified, growth becomes possible.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "The God-first student must learn how to process failure honestly. Do not pretend it does not hurt. Do not blame everyone else. Do not hide from correction. Sit down, review what happened, ask for help, and rebuild. Sometimes failure is not a wall; it is a mirror. It shows us what must change.",
+          "runs": [
+            {
+              "text": "The God-first student must learn how to process failure honestly. Do not pretend it does not hurt. Do not blame everyone else. Do not hide from correction. Sit down, review what happened, ask for help, and rebuild. Sometimes failure is not a wall; it is a mirror. It shows us what must change.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Failure can also produce humility. It reminds students that they need God, discipline, counsel, and perseverance. Many people who later became excellent were shaped by early disappointment. They learned resilience. They learned better methods. They learned patience.",
+          "runs": [
+            {
+              "text": "Failure can also produce humility. It reminds students that they need God, discipline, counsel, and perseverance. Many people who later became excellent were shaped by early disappointment. They learned resilience. They learned better methods. They learned patience.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Do not let one result destroy your confidence. Let it refine your approach. God is not finished with you because you struggled. Rise again, learn again, try again, and trust God again.",
+          "runs": [
+            {
+              "text": "Do not let one result destroy your confidence. Let it refine your approach. God is not finished with you because you struggled. Rise again, learn again, try again, and trust God again.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "quote",
+          "text": "Reflection:\n> What lesson can I learn from my most recent academic disappointment?<br/>Prayer:\n> Lord, help me not to be destroyed by failure. Teach me to learn, rise, and grow. Give me the courage to continue with wisdom and faith. I ask in Jesus name, Amen.",
+          "runs": [
+            {
+              "text": "Reflection:\n> What lesson can I learn from my most recent academic disappointment?",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            },
+            {
+              "text": "Prayer:\n> Lord, help me not to be destroyed by failure. Teach me to learn, rise, and grow. Give me the courage to continue with wisdom and faith. I ask in Jesus name, Amen.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "author": null,
+          "children": []
+        }
+      ],
+      "align": null,
+      "line_height": null
+    },
+    {
+      "title": "Time Management Is Academic Stewardship",
+      "subtitle": null,
+      "section_type": "chapter",
+      "author": null,
+      "heading_image": null,
+      "use_dropcap": false,
+      "template_id": "default",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Time is one of the greatest gifts God gives to every student. Some students may have more money, better schools, stronger support systems, or easier access to resources, but every student receives the same twenty-four hours each day. What we do with time often reveals what we truly value.",
+          "runs": [
+            {
+              "text": "Time is one of the greatest gifts God gives to every student. Some students may have more money, better schools, stronger support systems, or easier access to resources, but every student receives the same twenty-four hours each day. What we do with time often reveals what we truly value.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Many students do not fail because they lack intelligence. They struggle because they do not manage time wisely. Assignments are delayed until the last moment. Reading is postponed until exams are near. Sleep is sacrificed because the day was wasted. Important tasks are ignored while hours disappear into conversations, entertainment, scrolling, and distractions.",
+          "runs": [
+            {
+              "text": "Many students do not fail because they lack intelligence. They struggle because they do not manage time wisely. Assignments are delayed until the last moment. Reading is postponed until exams are near. Sleep is sacrificed because the day was wasted. Important tasks are ignored while hours disappear into conversations, entertainment, scrolling, and distractions.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "The Bible says, “Redeeming the time, because the days are evil” (Ephesians 5:16). To redeem time means to use it wisely, carefully, and purposefully. For the God-first student, time management is not just a productivity skill; it is stewardship. God will not only ask what gifts He gave us. He will also ask how faithfully we used the time He placed in our hands.",
+          "runs": [
+            {
+              "text": "The Bible says, “Redeeming the time, because the days are evil” (Ephesians 5:16). To redeem time means to use it wisely, carefully, and purposefully. For the God-first student, time management is not just a productivity skill; it is stewardship. God will not only ask what gifts He gave us. He will also ask how faithfully we used the time He placed in our hands.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Good time management begins with honesty. Where does my time actually go? What do I keep postponing? What activities consume my attention but do not build my future? What habits make me rush, panic, or underperform?",
+          "runs": [
+            {
+              "text": "Good time management begins with honesty. Where does my time actually go? What do I keep postponing? What activities consume my attention but do not build my future? What habits make me rush, panic, or underperform?",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "A wise student learns to plan the day before the day controls them. This may include setting reading times, breaking assignments into smaller tasks, preparing early for exams, limiting distractions, and creating space for prayer, rest, schoolwork, chores, and meaningful relationships.",
+          "runs": [
+            {
+              "text": "A wise student learns to plan the day before the day controls them. This may include setting reading times, breaking assignments into smaller tasks, preparing early for exams, limiting distractions, and creating space for prayer, rest, schoolwork, chores, and meaningful relationships.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Time management does not mean every moment must be filled with work. Rest is also part of wisdom. But rest should refresh purpose, not destroy discipline. A student who manages time well can study better, rest better, pray better, and serve better.",
+          "runs": [
+            {
+              "text": "Time management does not mean every moment must be filled with work. Rest is also part of wisdom. But rest should refresh purpose, not destroy discipline. A student who manages time well can study better, rest better, pray better, and serve better.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Do not keep saying, “I don’t have time,” when the real issue may be, “I have not ordered my time.” Academic excellence grows when time is treated as a sacred trust.",
+          "runs": [
+            {
+              "text": "Do not keep saying, “I don’t have time,” when the real issue may be, “I have not ordered my time.” Academic excellence grows when time is treated as a sacred trust.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "callout",
+          "callout_type": "info",
+          "title": null,
+          "body": "<strong>Scripture Anchor:</strong>\n“Redeeming the time, because the days are evil.” — Ephesians 5:16",
+          "children": []
+        },
+        {
+          "type": "quote",
+          "text": "Reflection:\n> What is one habit that currently wastes my study time?<br/>Prayer:\n> Lord, teach me to value time. Help me to use each day wisely, discipline my attention, and honor You with my schedule. Amen.",
+          "runs": [
+            {
+              "text": "Reflection:\n> What is one habit that currently wastes my study time?",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            },
+            {
+              "text": "Prayer:\n> Lord, teach me to value time. Help me to use each day wisely, discipline my attention, and honor You with my schedule. Amen.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "author": null,
+          "children": []
+        }
+      ],
+      "align": null,
+      "line_height": null
+    },
+    {
+      "title": "Use Technology as a Tool, Not a Trap",
+      "subtitle": null,
+      "section_type": "chapter",
+      "author": null,
+      "heading_image": null,
+      "use_dropcap": false,
+      "template_id": "default",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Technology can be a blessing to students. With a phone, tablet, or computer, a young person can access books, lessons, dictionaries, tutorials, research materials, study groups, writing tools, and opportunities that previous generations did not have. Used wisely, technology can support academic excellence.",
+          "runs": [
+            {
+              "text": "Technology can be a blessing to students. With a phone, tablet, or computer, a young person can access books, lessons, dictionaries, tutorials, research materials, study groups, writing tools, and opportunities that previous generations did not have. Used wisely, technology can support academic excellence.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "But technology can also become a trap.",
+          "runs": [
+            {
+              "text": "But technology can also become a trap.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "The same device that can help you learn can also steal your attention. The same internet that gives access to knowledge can expose you to distraction, comparison, impurity, laziness, and endless entertainment. Many students sit with books open, but their minds are divided by notifications, messages, videos, and social media.",
+          "runs": [
+            {
+              "text": "The same device that can help you learn can also steal your attention. The same internet that gives access to knowledge can expose you to distraction, comparison, impurity, laziness, and endless entertainment. Many students sit with books open, but their minds are divided by notifications, messages, videos, and social media.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "A God-first student must learn digital discipline. Technology should serve your purpose, not rule your life. If your phone controls when you sleep, when you study, what you think about, how you feel about yourself, and how much attention you can give to your work, then it has become too powerful.",
+          "runs": [
+            {
+              "text": "A God-first student must learn digital discipline. Technology should serve your purpose, not rule your life. If your phone controls when you sleep, when you study, what you think about, how you feel about yourself, and how much attention you can give to your work, then it has become too powerful.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "The Bible says, “All things are lawful unto me, but all things are not expedient… I will not be brought under the power of any” (1 Corinthians 6:12). This principle is important. Not everything available is helpful. Not everything entertaining is useful. Not everything popular is profitable. A wise student asks, “Is this helping me become the person God wants me to become?”",
+          "runs": [
+            {
+              "text": "The Bible says, “All things are lawful unto me, but all things are not expedient… I will not be brought under the power of any” (1 Corinthians 6:12). This principle is important. Not everything available is helpful. Not everything entertaining is useful. Not everything popular is profitable. A wise student asks, “Is this helping me become the person God wants me to become?”",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Use technology intentionally. Turn off unnecessary notifications while studying. Keep your phone away during deep work. Use online resources to clarify difficult topics. Avoid dishonest shortcuts. Do not use artificial intelligence or online materials to cheat, plagiarize, or avoid thinking. Let technology assist your learning, not replace your responsibility.",
+          "runs": [
+            {
+              "text": "Use technology intentionally. Turn off unnecessary notifications while studying. Keep your phone away during deep work. Use online resources to clarify difficult topics. Avoid dishonest shortcuts. Do not use artificial intelligence or online materials to cheat, plagiarize, or avoid thinking. Let technology assist your learning, not replace your responsibility.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Academic excellence requires attention, and attention must be protected. A distracted mind cannot learn deeply. A student who masters digital discipline gains an advantage in a noisy generation.",
+          "runs": [
+            {
+              "text": "Academic excellence requires attention, and attention must be protected. A distracted mind cannot learn deeply. A student who masters digital discipline gains an advantage in a noisy generation.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Technology is a tool. Do not let it become your master.",
+          "runs": [
+            {
+              "text": "Technology is a tool. Do not let it become your master.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "callout",
+          "callout_type": "info",
+          "title": null,
+          "body": "<strong>Scripture Anchor:</strong>\n“All things are lawful unto me, but all things are not expedient… I will not be brought under the power of any.” — 1 Corinthians 6:12",
+          "children": []
+        },
+        {
+          "type": "quote",
+          "text": "Reflection:\n> Is my use of technology helping or hurting my academic growth?<br/>Prayer:\n> Lord, give me wisdom and self-control in my use of technology. Help me to use digital tools for learning, growth, and purpose, not distraction or compromise. Amen.",
+          "runs": [
+            {
+              "text": "Reflection:\n> Is my use of technology helping or hurting my academic growth?",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            },
+            {
+              "text": "Prayer:\n> Lord, give me wisdom and self-control in my use of technology. Help me to use digital tools for learning, growth, and purpose, not distraction or compromise. Amen.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "author": null,
+          "children": []
+        }
+      ],
+      "align": null,
+      "line_height": null
+    },
+    {
+      "title": "Excellence Requires Focus and Sacrifice",
+      "subtitle": null,
+      "section_type": "chapter",
+      "author": null,
+      "heading_image": null,
+      "use_dropcap": false,
+      "template_id": "default",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Every excellent student must learn the power of focus. Focus means giving serious attention to what matters. It means refusing to live scattered, distracted, and controlled by every invitation, trend, feeling, or pressure.",
+          "runs": [
+            {
+              "text": "Every excellent student must learn the power of focus. Focus means giving serious attention to what matters. It means refusing to live scattered, distracted, and controlled by every invitation, trend, feeling, or pressure.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Many students want excellent results, but they are not willing to make the sacrifices excellence requires. They want high grades without deep study. They want recognition without discipline. They want success without delayed gratification. But excellence has a cost.",
+          "runs": [
+            {
+              "text": "Many students want excellent results, but they are not willing to make the sacrifices excellence requires. They want high grades without deep study. They want recognition without discipline. They want success without delayed gratification. But excellence has a cost.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "The Bible says, “No man that warreth entangleth himself with the affairs of this life” (2 Timothy 2:4). The principle is clear: people with serious assignments must avoid unnecessary entanglements. A student cannot give full attention to every distraction and still expect strong academic growth.",
+          "runs": [
+            {
+              "text": "The Bible says, “No man that warreth entangleth himself with the affairs of this life” (2 Timothy 2:4). The principle is clear: people with serious assignments must avoid unnecessary entanglements. A student cannot give full attention to every distraction and still expect strong academic growth.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Focus may require sacrifice. You may need to reduce entertainment. You may need to leave some conversations. You may need to sleep earlier. You may need to study when others are playing. You may need to say no to habits that weaken your concentration. You may need to choose long-term growth over short-term pleasure.",
+          "runs": [
+            {
+              "text": "Focus may require sacrifice. You may need to reduce entertainment. You may need to leave some conversations. You may need to sleep earlier. You may need to study when others are playing. You may need to say no to habits that weaken your concentration. You may need to choose long-term growth over short-term pleasure.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "This does not mean students should become joyless or isolated. Healthy rest, friendship, recreation, worship, and family time matter. But a focused student understands seasons. There is a time to relax, and there is a time to concentrate. There is a time to play, and there is a time to prepare.",
+          "runs": [
+            {
+              "text": "This does not mean students should become joyless or isolated. Healthy rest, friendship, recreation, worship, and family time matter. But a focused student understands seasons. There is a time to relax, and there is a time to concentrate. There is a time to play, and there is a time to prepare.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "A God-first student should not see sacrifice as punishment. Sacrifice is often the price of purpose. If God has given you an opportunity to learn, then you must take that opportunity seriously. You cannot do everything, follow everyone, watch everything, and still become excellent.",
+          "runs": [
+            {
+              "text": "A God-first student should not see sacrifice as punishment. Sacrifice is often the price of purpose. If God has given you an opportunity to learn, then you must take that opportunity seriously. You cannot do everything, follow everyone, watch everything, and still become excellent.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Focus protects destiny. Sacrifice strengthens discipline. Excellence grows when students choose what matters most over what merely feels good in the moment.",
+          "runs": [
+            {
+              "text": "Focus protects destiny. Sacrifice strengthens discipline. Excellence grows when students choose what matters most over what merely feels good in the moment.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "callout",
+          "callout_type": "info",
+          "title": null,
+          "body": "<strong>Scripture Anchor:</strong>\n“No man that warreth entangleth himself with the affairs of this life.” — 2 Timothy 2:4",
+          "children": []
+        },
+        {
+          "type": "quote",
+          "text": "Reflection:\n> What do I need to reduce or give up so I can focus better?<br/>Prayer:\n> Lord, help me to focus on what matters. Give me the courage to make wise sacrifices for growth, discipline, and purpose. Amen.",
+          "runs": [
+            {
+              "text": "Reflection:\n> What do I need to reduce or give up so I can focus better?",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            },
+            {
+              "text": "Prayer:\n> Lord, help me to focus on what matters. Give me the courage to make wise sacrifices for growth, discipline, and purpose. Amen.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "author": null,
+          "children": []
+        }
+      ],
+      "align": null,
+      "line_height": null
+    },
+    {
+      "title": "Use Your Excellence to Serve God and Others",
+      "subtitle": null,
+      "section_type": "chapter",
+      "author": null,
+      "heading_image": null,
+      "use_dropcap": false,
+      "template_id": "default",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Academic excellence becomes dangerous when it produces pride, selfish ambition, or contempt for others. God does not bless students with knowledge so they can look down on people. He gives knowledge, skill, and opportunity so they can serve.",
+          "runs": [
+            {
+              "text": "Academic excellence becomes dangerous when it produces pride, selfish ambition, or contempt for others. God does not bless students with knowledge so they can look down on people. He gives knowledge, skill, and opportunity so they can serve.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Daniel is a helpful biblical example. He was excellent, wise, disciplined, and spiritually devoted. Yet his excellence was not separated from faithfulness to God. Daniel’s learning gave him access to places of influence, but his devotion kept him from compromise. This is the kind of excellence the God-first generation must pursue: competence with conviction.",
+          "runs": [
+            {
+              "text": "Daniel is a helpful biblical example. He was excellent, wise, disciplined, and spiritually devoted. Yet his excellence was not separated from faithfulness to God. Daniel’s learning gave him access to places of influence, but his devotion kept him from compromise. This is the kind of excellence the God-first generation must pursue: competence with conviction.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "The goal of academic excellence is not merely to become rich, famous, powerful, or admired. Those may come in different ways, but they are not the highest purpose of learning. The higher purpose is usefulness. A well-trained mind can solve problems, teach others, lead wisely, create value, defend truth, care for people, and contribute to society.",
+          "runs": [
+            {
+              "text": "The goal of academic excellence is not merely to become rich, famous, powerful, or admired. Those may come in different ways, but they are not the highest purpose of learning. The higher purpose is usefulness. A well-trained mind can solve problems, teach others, lead wisely, create value, defend truth, care for people, and contribute to society.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Students must therefore ask deeper questions: How can my education help my family? How can my knowledge bless my community? How can my field of study solve real problems? How can I represent Christ with wisdom and excellence? How can I use what I know to lift others?",
+          "runs": [
+            {
+              "text": "Students must therefore ask deeper questions: How can my education help my family? How can my knowledge bless my community? How can my field of study solve real problems? How can I represent Christ with wisdom and excellence? How can I use what I know to lift others?",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "This perspective protects students from selfishness. It also gives meaning to difficult seasons. When study becomes hard, purpose gives strength. When discipline feels costly, service gives motivation. When success comes, humility keeps it from becoming an idol.",
+          "runs": [
+            {
+              "text": "This perspective protects students from selfishness. It also gives meaning to difficult seasons. When study becomes hard, purpose gives strength. When discipline feels costly, service gives motivation. When success comes, humility keeps it from becoming an idol.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Academic excellence should make a student more responsible, not more arrogant. More useful, not more boastful. More grateful, not more entitled. More prepared to serve God’s purpose in their generation.",
+          "runs": [
+            {
+              "text": "Academic excellence should make a student more responsible, not more arrogant. More useful, not more boastful. More grateful, not more entitled. More prepared to serve God’s purpose in their generation.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "The world needs God-first doctors, teachers, engineers, writers, entrepreneurs, lawyers, scientists, artists, pastors, public servants, researchers, and leaders. But more than titles, the world needs people whose excellence is governed by truth, compassion, wisdom, and the fear of God.",
+          "runs": [
+            {
+              "text": "The world needs God-first doctors, teachers, engineers, writers, entrepreneurs, lawyers, scientists, artists, pastors, public servants, researchers, and leaders. But more than titles, the world needs people whose excellence is governed by truth, compassion, wisdom, and the fear of God.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "paragraph",
+          "text": "Excel, but do not worship success. Learn, but remain humble. Rise, but lift others. Become excellent, but stay God-first.",
+          "runs": [
+            {
+              "text": "Excel, but do not worship success. Learn, but remain humble. Rise, but lift others. Become excellent, but stay God-first.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "align": null,
+          "line_height": null
+        },
+        {
+          "type": "quote",
+          "text": "Reflection:\n> Who can benefit from the knowledge and opportunity God has given me?<br/>Prayer:\n> Lord, make me excellent and useful. Let my learning serve Your purpose. Keep me humble, faithful, and compassionate as I grow. I ask in Jesus’ name, Amen.",
+          "runs": [
+            {
+              "text": "Reflection:\n> Who can benefit from the knowledge and opportunity God has given me?",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            },
+            {
+              "text": "Prayer:\n> Lord, make me excellent and useful. Let my learning serve Your purpose. Keep me humble, faithful, and compassionate as I grow. I ask in Jesus’ name, Amen.",
+              "bold": false,
+              "italic": false,
+              "code": false,
+              "underline": false,
+              "strikethrough": false,
+              "superscript": false,
+              "subscript": false,
+              "small_caps": false,
+              "link_url": null,
+              "footnote_id": null
+            }
+          ],
+          "author": null,
+          "children": []
+        }
+      ],
+      "align": null,
+      "line_height": null
+    },
+    {
+      "title": "Appendix",
+      "subtitle": "",
+      "section_type": "appendix",
+      "author": null,
+      "heading_image": null,
+      "use_dropcap": false,
+      "template_id": "default",
+      "blocks": [],
+      "align": null,
+      "line_height": null
+    }
+  ],
+  "toc": [
+    {
+      "chapter_index": 0,
+      "title": "Preface",
+      "visible": true,
+      "level": 1
+    },
+    {
+      "chapter_index": 1,
+      "title": "Preface",
+      "visible": true,
+      "level": 1
+    },
+    {
+      "chapter_index": 2,
+      "title": "Series Description",
+      "visible": true,
+      "level": 1
+    },
+    {
+      "chapter_index": 3,
+      "title": "Academic Excellence Begins with a God-First Mindset",
+      "visible": true,
+      "level": 1
+    },
+    {
+      "chapter_index": 4,
+      "title": "Diligence Is Better Than Wishful Thinking",
+      "visible": true,
+      "level": 1
+    },
+    {
+      "chapter_index": 5,
+      "title": "Integrity Matters More Than Grades",
+      "visible": true,
+      "level": 1
+    },
+    {
+      "chapter_index": 6,
+      "title": "Discipline Turns Potential into Performance",
+      "visible": true,
+      "level": 1
+    },
+    {
+      "chapter_index": 7,
+      "title": "Excellence Requires Teachability",
+      "visible": true,
+      "level": 1
+    },
+    {
+      "chapter_index": 8,
+      "title": "Failure Is Not the End of Your Story",
+      "visible": true,
+      "level": 1
+    },
+    {
+      "chapter_index": 9,
+      "title": "Time Management Is Academic Stewardship",
+      "visible": true,
+      "level": 1
+    },
+    {
+      "chapter_index": 10,
+      "title": "Use Technology as a Tool, Not a Trap",
+      "visible": true,
+      "level": 1
+    },
+    {
+      "chapter_index": 11,
+      "title": "Excellence Requires Focus and Sacrifice",
+      "visible": true,
+      "level": 1
+    },
+    {
+      "chapter_index": 12,
+      "title": "Use Your Excellence to Serve God and Others",
+      "visible": true,
+      "level": 1
+    },
+    {
+      "chapter_index": 13,
+      "title": "Appendix",
+      "visible": true,
+      "level": 1
+    }
+  ]
+}
