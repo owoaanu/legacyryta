@@ -157,10 +157,12 @@ class ASTStore {
   showRecoveryBanner = $state<boolean>(false);
   showWelcomeModal = $state<boolean>(false);
   
-  private undoStack: string[] = [];
-  private redoStack: string[] = [];
+  undoStack = $state<string[]>([]);
+  redoStack = $state<string[]>([]);
   private lastSavedHash: string = '';
   private autosaveTimer: any = null;
+  private typingSnapshotPending: boolean = false;
+  private typingSnapshotTimer: any = null;
 
   canUndo = $derived(this.undoStack.length > 0);
   canRedo = $derived(this.redoStack.length > 0);
@@ -185,7 +187,6 @@ class ASTStore {
     if (autosavedData && autosavedData.chapters && autosavedData.chapters.length > 0) {
       this.recoverableSession = autosavedData;
       this.showRecoveryBanner = true;
-      // Show welcome onboarding modal to choose to start fresh, upload, or restore
       this.showWelcomeModal = true;
     } else {
       this.showWelcomeModal = true;
@@ -238,35 +239,65 @@ class ASTStore {
   }
 
   saveSnapshot() {
+    if (this.typingSnapshotTimer) {
+      clearTimeout(this.typingSnapshotTimer);
+      this.typingSnapshotTimer = null;
+      this.typingSnapshotPending = false;
+    }
     const serialized = JSON.stringify(this.ast);
-    this.undoStack.push(serialized);
-    if (this.undoStack.length > 50) this.undoStack.shift();
-    this.redoStack = [];
+    if (this.undoStack.length === 0 || this.undoStack[this.undoStack.length - 1] !== serialized) {
+      this.undoStack = [...this.undoStack, serialized];
+      if (this.undoStack.length > 60) {
+        this.undoStack = this.undoStack.slice(this.undoStack.length - 60);
+      }
+      this.redoStack = [];
+    }
+  }
+
+  saveDebouncedTextSnapshot() {
+    if (!this.typingSnapshotPending) {
+      const serialized = JSON.stringify(this.ast);
+      this.undoStack = [...this.undoStack, serialized];
+      if (this.undoStack.length > 60) {
+        this.undoStack = this.undoStack.slice(this.undoStack.length - 60);
+      }
+      this.redoStack = [];
+      this.typingSnapshotPending = true;
+    }
+    if (this.typingSnapshotTimer) clearTimeout(this.typingSnapshotTimer);
+    this.typingSnapshotTimer = setTimeout(() => {
+      this.typingSnapshotPending = false;
+      this.typingSnapshotTimer = null;
+    }, 750);
   }
 
   undo() {
     if (this.undoStack.length === 0) return;
     const current = JSON.stringify(this.ast);
-    this.redoStack.push(current);
-    const previous = this.undoStack.pop();
+    this.redoStack = [...this.redoStack, current];
+    const previous = this.undoStack[this.undoStack.length - 1];
+    this.undoStack = this.undoStack.slice(0, -1);
     if (previous) {
       this.ast = JSON.parse(previous);
       if (this.activeChapterIndex >= this.ast.chapters.length) {
         this.activeChapterIndex = Math.max(0, this.ast.chapters.length - 1);
       }
+      uiStore.showToast('Undone', 'info');
     }
   }
 
   redo() {
     if (this.redoStack.length === 0) return;
     const current = JSON.stringify(this.ast);
-    this.undoStack.push(current);
-    const next = this.redoStack.pop();
+    this.undoStack = [...this.undoStack, current];
+    const next = this.redoStack[this.redoStack.length - 1];
+    this.redoStack = this.redoStack.slice(0, -1);
     if (next) {
       this.ast = JSON.parse(next);
       if (this.activeChapterIndex >= this.ast.chapters.length) {
         this.activeChapterIndex = Math.max(0, this.ast.chapters.length - 1);
       }
+      uiStore.showToast('Redone', 'info');
     }
   }
 
@@ -320,7 +351,6 @@ class ASTStore {
     ];
 
     if (frontMatterTypes.includes(sectionType)) {
-      // Find the last front matter index to insert after
       let lastFrontIndex = -1;
       for (let i = 0; i < this.ast.chapters.length; i++) {
         if (frontMatterTypes.includes(this.ast.chapters[i].section_type)) {
@@ -331,11 +361,9 @@ class ASTStore {
       this.ast.chapters.splice(insertAt, 0, newChapter);
       this.activeChapterIndex = insertAt;
     } else if (backMatterTypes.includes(sectionType)) {
-      // Append to the end of chapters
       this.ast.chapters.push(newChapter);
       this.activeChapterIndex = this.ast.chapters.length - 1;
     } else {
-      // Body chapter: insert before the first back matter item, or append
       let firstBackIndex = this.ast.chapters.findIndex(c => backMatterTypes.includes(c.section_type));
       if (firstBackIndex >= 0) {
         this.ast.chapters.splice(firstBackIndex, 0, newChapter);
@@ -376,14 +404,14 @@ class ASTStore {
   }
 
   updateChapterTitle(index: number, title: string) {
-    this.saveSnapshot();
+    this.saveDebouncedTextSnapshot();
     if (this.ast.chapters[index]) {
       this.ast.chapters[index].title = title;
     }
   }
 
   updateChapterSubtitle(index: number, subtitle: string) {
-    this.saveSnapshot();
+    this.saveDebouncedTextSnapshot();
     if (this.ast.chapters[index]) {
       this.ast.chapters[index].subtitle = subtitle;
     }
@@ -448,8 +476,12 @@ class ASTStore {
     }
   }
 
-  updateBlock(chapterIndex: number, blockIndex: number, updatedFields: Partial<BlockNode>) {
-    this.saveSnapshot();
+  updateBlock(chapterIndex: number, blockIndex: number, updatedFields: Partial<BlockNode>, isContinuousText: boolean = false) {
+    if (isContinuousText || updatedFields.text !== undefined || updatedFields.body !== undefined) {
+      this.saveDebouncedTextSnapshot();
+    } else {
+      this.saveSnapshot();
+    }
     const chapter = this.ast.chapters[chapterIndex];
     if (!chapter || !chapter.blocks[blockIndex]) return;
     Object.assign(chapter.blocks[blockIndex], updatedFields);
@@ -463,10 +495,26 @@ class ASTStore {
     this.activeBlockIndex = null;
   }
 
-  moveBlock(chapterIndex: number, blockIndex: number, direction: 'up' | 'down') {
+  removeBlock(chapterIndex: number, blockIndex: number) {
+    this.deleteBlock(chapterIndex, blockIndex);
+  }
+
+  setBlockAlignment(chapterIndex: number, blockIndex: number, align: string) {
+    this.updateBlock(chapterIndex, blockIndex, { align: align as any }, false);
+  }
+
+  toggleBlockOption(chapterIndex: number, blockIndex: number, key: string) {
+    const chapter = this.ast.chapters[chapterIndex];
+    if (!chapter || !chapter.blocks[blockIndex]) return;
+    const current = (chapter.blocks[blockIndex] as any)[key];
+    this.updateBlock(chapterIndex, blockIndex, { [key]: !current } as any, false);
+  }
+
+  moveBlock(chapterIndex: number, blockIndex: number, direction: 'up' | 'down' | number) {
     const chapter = this.ast.chapters[chapterIndex];
     if (!chapter) return;
-    const targetIndex = direction === 'up' ? blockIndex - 1 : blockIndex + 1;
+    const dirStr = typeof direction === 'number' ? (direction > 0 ? 'down' : 'up') : direction;
+    const targetIndex = dirStr === 'up' ? blockIndex - 1 : blockIndex + 1;
     if (targetIndex < 0 || targetIndex >= chapter.blocks.length) return;
 
     this.saveSnapshot();

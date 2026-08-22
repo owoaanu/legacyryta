@@ -18,10 +18,33 @@
   import WelcomeModal from './lib/components/modals/WelcomeModal.svelte';
   import AutoRecoveryBanner from './lib/components/layout/AutoRecoveryBanner.svelte';
 
+  function handleGlobalKeyDown(e: KeyboardEvent) {
+    const isMac = typeof navigator !== 'undefined' && navigator.platform.toUpperCase().indexOf('MAC') >= 0;
+    const isCmdOrCtrl = isMac ? e.metaKey : e.ctrlKey;
+
+    if (isCmdOrCtrl && e.key.toLowerCase() === 'z') {
+      if (e.shiftKey) {
+        e.preventDefault();
+        astStore.redo();
+      } else {
+        e.preventDefault();
+        astStore.undo();
+      }
+    } else if (isCmdOrCtrl && e.key.toLowerCase() === 'y') {
+      e.preventDefault();
+      astStore.redo();
+    } else if (isCmdOrCtrl && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      uiStore.openModal('command');
+    }
+  }
+
   onMount(() => {
     astStore.init();
   });
 </script>
+
+<svelte:window onkeydown={handleGlobalKeyDown} />
 
 <Header />
 <AutoRecoveryBanner />
