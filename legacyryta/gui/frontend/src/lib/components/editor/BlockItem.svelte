@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
   import { astStore } from '../../stores/astStore.svelte';
   import { uiStore } from '../../stores/uiStore.svelte';
   import type { BlockNode } from '../../types';
@@ -34,11 +35,31 @@
   }: Props = $props();
 
   let editableEl = $state<HTMLElement>();
+  let showOrnamentPicker = $state(false);
+
+  const ornaments = ['⁂', '***', '• • •', '⚜', '❦', '❖', '───'];
+
+  // Initialize and sync content without interrupting active typing
+  $effect(() => {
+    const textVal = block.text || '';
+    if (editableEl && document.activeElement !== editableEl) {
+      if (editableEl.innerHTML !== textVal) {
+        editableEl.innerHTML = textVal;
+      }
+    }
+  });
+
+  onMount(() => {
+    if (editableEl) {
+      editableEl.innerHTML = block.text || '';
+    }
+  });
 
   function handleInput(e: Event) {
     const target = e.target as HTMLElement;
     const text = target.innerHTML;
-    astStore.updateBlock(chapterIndex, bIdx, { text });
+    // Continuous typing update (debounced snapshotting)
+    astStore.updateBlock(chapterIndex, bIdx, { text }, true);
 
     // Check for slash command trigger
     const plainText = target.innerText;
@@ -50,11 +71,22 @@
 
   function handleKeydown(e: KeyboardEvent) {
     const target = e.target as HTMLElement;
+    const isMac = typeof navigator !== 'undefined' && navigator.platform.toUpperCase().indexOf('MAC') >= 0;
+    const isCmdOrCtrl = isMac ? e.metaKey : e.ctrlKey;
+
+    // Formatting shortcuts: sync immediately on format
+    if (isCmdOrCtrl && (e.key.toLowerCase() === 'b' || e.key.toLowerCase() === 'i' || e.key.toLowerCase() === 'u')) {
+      setTimeout(() => {
+        if (target) {
+          astStore.updateBlock(chapterIndex, bIdx, { text: target.innerHTML }, true);
+        }
+      }, 20);
+      return;
+    }
 
     if (e.key === 'Enter' && !e.shiftKey) {
       if (block.type === 'paragraph' || block.type === 'heading') {
         e.preventDefault();
-        // Insert new paragraph after current block
         astStore.addBlock(chapterIndex, 'paragraph', bIdx);
         setTimeout(() => onFocusNext(bIdx), 10);
       }
@@ -80,10 +112,21 @@
     }
   }
 
+  function handleKeyup(e: KeyboardEvent) {
+    const target = e.target as HTMLElement;
+    const isMac = typeof navigator !== 'undefined' && navigator.platform.toUpperCase().indexOf('MAC') >= 0;
+    const isCmdOrCtrl = isMac ? e.metaKey : e.ctrlKey;
+
+    if (isCmdOrCtrl && (e.key.toLowerCase() === 'b' || e.key.toLowerCase() === 'i' || e.key.toLowerCase() === 'u')) {
+      if (target) {
+        astStore.updateBlock(chapterIndex, bIdx, { text: target.innerHTML }, true);
+      }
+    }
+  }
+
   export function focusBlock() {
     if (editableEl) {
       editableEl.focus();
-      // Place cursor at end
       const range = document.createRange();
       const sel = window.getSelection();
       range.selectNodeContents(editableEl);
@@ -92,25 +135,46 @@
       sel?.addRange(range);
     }
   }
+
+  function changeHeadingLevel(newLevel: number) {
+    astStore.updateBlock(chapterIndex, bIdx, { level: newLevel }, false);
+  }
+
+  function selectOrnament(ornament: string) {
+    astStore.updateBlock(chapterIndex, bIdx, { ornament }, false);
+    showOrnamentPicker = false;
+  }
 </script>
 
 <div
-  class="block-node-wrap {isSelected ? 'selected' : ''} {isDropTarget ? `drop-${dropPosition}` : ''}"
+  class="block-node-wrap {isSelected ? 'selected' : ''} {isDropTarget ? `drop-${dropPosition}` : ''} type-{block.type}"
   ondragover={(e) => onDragOver(bIdx, e)}
   ondrop={(e) => onDrop(bIdx, e)}
 >
-  <!-- Gutter Drag Handle -->
-  <div
-    class="block-gutter-handle"
-    draggable="true"
-    ondragstart={(e) => onDragStart(bIdx, e)}
-    title="Drag to reorder block • Click to select"
-    onclick={() => astStore.activeBlockIndex = bIdx}
-  >
-    <i class="ti ti-grip-vertical"></i>
+  <!-- Gutter Controls: Drag Handle & Type Tag -->
+  <div class="block-gutter">
+    <div
+      class="gutter-handle"
+      draggable="true"
+      ondragstart={(e) => onDragStart(bIdx, e)}
+      title="Drag to reorder • Click to select"
+      onclick={() => astStore.activeBlockIndex = bIdx}
+    >
+      <i class="ti ti-grip-vertical"></i>
+    </div>
+
+    {#if block.type === 'heading'}
+      <div class="gutter-tag heading-tag" title="Heading Level (click to cycle)" onclick={() => changeHeadingLevel(((block.level || 1) % 3) + 1)}>
+        H{block.level || 1}
+      </div>
+    {:else if block.type === 'quote'}
+      <div class="gutter-tag quote-tag">“</div>
+    {:else if block.type === 'callout'}
+      <div class="gutter-tag callout-tag">💡</div>
+    {/if}
   </div>
 
-  <!-- Block Body Content -->
+  <!-- Unified Fluid Content Body -->
   <div class="block-content-area">
     {#if block.type === 'paragraph'}
       <div
@@ -121,142 +185,141 @@
         style:text-align={(block as any).align || 'inherit'}
         oninput={handleInput}
         onkeydown={handleKeydown}
+        onkeyup={handleKeyup}
         onfocus={() => astStore.activeBlockIndex = bIdx}
-      >
-        {@html block.text || ''}
-      </div>
+      ></div>
 
     {:else if block.type === 'heading'}
-      <div class="heading-node-wrap">
-        <span class="heading-badge">H{block.level || 1}</span>
-        <div
-          bind:this={editableEl}
-          class="block-editable heading-node level-{block.level || 1}"
-          contenteditable="true"
-          data-placeholder="Heading text..."
-          style:text-align={(block as any).align || 'inherit'}
-          oninput={handleInput}
-          onkeydown={handleKeydown}
-          onfocus={() => astStore.activeBlockIndex = bIdx}
-        >
-          {@html block.text || ''}
-        </div>
-      </div>
+      <div
+        bind:this={editableEl}
+        class="block-editable heading-node level-{block.level || 1}"
+        contenteditable="true"
+        data-placeholder="Heading title..."
+        style:text-align={(block as any).align || 'inherit'}
+        oninput={handleInput}
+        onkeydown={handleKeydown}
+        onkeyup={handleKeyup}
+        onfocus={() => astStore.activeBlockIndex = bIdx}
+      ></div>
 
     {:else if block.type === 'quote'}
-      <div class="quote-node-wrap">
+      <div class="quote-fluid-box" style:text-align={(block as any).align || 'inherit'}>
         <div
           bind:this={editableEl}
           class="block-editable quote-node"
           contenteditable="true"
-          data-placeholder="Inspirational quotation..."
-          style:text-align={(block as any).align || 'inherit'}
+          data-placeholder="Inspirational quotation or epigraph..."
           oninput={handleInput}
           onkeydown={handleKeydown}
+          onkeyup={handleKeyup}
           onfocus={() => astStore.activeBlockIndex = bIdx}
-        >
-          {@html block.text || ''}
-        </div>
-        <div class="quote-author-row">
+        ></div>
+        <div class="quote-inline-author">
           <input
             type="text"
             class="quote-author-input"
             value={block.author || ''}
-            oninput={(e) => astStore.updateBlock(chapterIndex, bIdx, { author: (e.target as HTMLInputElement).value })}
+            oninput={(e) => astStore.updateBlock(chapterIndex, bIdx, { author: (e.target as HTMLInputElement).value }, true)}
             placeholder="— Attribution / Author"
           />
         </div>
       </div>
 
     {:else if block.type === 'callout'}
-      <div class="callout-node-wrap callout-{block.callout_type || 'note'}">
-        <div class="callout-header-row">
+      <div class="callout-fluid-box callout-{block.callout_type || 'note'}">
+        <div class="callout-top-bar">
           <select
-            class="callout-type-select"
+            class="callout-type-pill"
             value={block.callout_type || 'note'}
-            onchange={(e) => astStore.updateBlock(chapterIndex, bIdx, { callout_type: (e.target as HTMLSelectElement).value })}
+            onchange={(e) => astStore.updateBlock(chapterIndex, bIdx, { callout_type: (e.target as HTMLSelectElement).value }, false)}
           >
-            <option value="note">Note</option>
-            <option value="tip">Tip</option>
-            <option value="warning">Warning</option>
-            <option value="important">Important</option>
-            <option value="quote">Quote</option>
+            <option value="note">📌 Note</option>
+            <option value="tip">💡 Tip</option>
+            <option value="warning">⚠️ Warning</option>
+            <option value="important">⭐ Important</option>
+            <option value="quote">💬 Quote</option>
           </select>
           <input
             type="text"
-            class="callout-title-input"
+            class="callout-title-inline"
             value={block.title || ''}
-            oninput={(e) => astStore.updateBlock(chapterIndex, bIdx, { title: (e.target as HTMLInputElement).value })}
-            placeholder="Callout Title (optional)"
+            oninput={(e) => astStore.updateBlock(chapterIndex, bIdx, { title: (e.target as HTMLInputElement).value }, true)}
+            placeholder="Callout Title (optional)..."
           />
         </div>
         <textarea
-          class="callout-body-textarea"
+          class="callout-body-inline"
           rows="2"
           value={block.body || ''}
-          oninput={(e) => astStore.updateBlock(chapterIndex, bIdx, { body: (e.target as HTMLTextAreaElement).value })}
-          placeholder="Callout content..."
+          oninput={(e) => astStore.updateBlock(chapterIndex, bIdx, { body: (e.target as HTMLTextAreaElement).value }, true)}
+          placeholder="Write highlighted callout text..."
         ></textarea>
       </div>
 
     {:else if block.type === 'scene_break'}
-      <div class="scene-break-node-wrap">
-        <span class="scene-break-ornament">{block.ornament || '⁂'}</span>
-        <select
-          class="scene-break-select"
-          value={block.ornament || '⁂'}
-          onchange={(e) => astStore.updateBlock(chapterIndex, bIdx, { ornament: (e.target as HTMLSelectElement).value })}
+      <div class="scene-break-fluid-wrap">
+        <div
+          class="scene-break-ornament-btn"
+          onclick={() => showOrnamentPicker = !showOrnamentPicker}
+          title="Click to change flourish ornament"
         >
-          <option value="⁂">⁂ Asterism</option>
-          <option value="***">*** Asterisks</option>
-          <option value="• • •">• • • Bullets</option>
-          <option value="⚜">⚜ Fleur-de-lis</option>
-          <option value="❦">❦ Hedera Leaf</option>
-          <option value="❖">❖ Diamond</option>
-          <option value="───">─── Rule Line</option>
-        </select>
+          {block.ornament || '⁂'}
+        </div>
+
+        {#if showOrnamentPicker}
+          <div class="ornament-popover" onclick={(e) => e.stopPropagation()}>
+            {#each ornaments as orn}
+              <button
+                class="ornament-opt {orn === (block.ornament || '⁂') ? 'active' : ''}"
+                onclick={() => selectOrnament(orn)}
+              >
+                {orn}
+              </button>
+            {/each}
+          </div>
+        {/if}
       </div>
 
     {:else if block.type === 'image'}
-      <div class="image-node-wrap">
+      <div class="image-fluid-wrap">
         {#if block.src}
-          <img src={block.src} alt={block.caption || 'Figure'} class="image-preview" />
+          <img src={block.src} alt={block.caption || 'Figure'} class="fluid-image-preview" />
+        {:else}
+          <div class="image-placeholder-drop" onclick={() => uiStore.openCropper('cover_image', 'freeform', (url) => astStore.updateBlock(chapterIndex, bIdx, { src: url }, false))}>
+            <i class="ti ti-photo" style="font-size:1.8rem; color:var(--accent);"></i>
+            <span style="font-size:0.8rem; color:var(--text-muted);">Click to upload figure or paste URL below</span>
+          </div>
         {/if}
-        <div style="display:flex; gap:8px; width:100%;">
+        <div class="image-caption-row">
           <input
             type="text"
-            class="input-sm"
-            style="flex:2;"
-            value={block.src || ''}
-            oninput={(e) => astStore.updateBlock(chapterIndex, bIdx, { src: (e.target as HTMLInputElement).value })}
-            placeholder="Image path or data URL..."
-          />
-          <input
-            type="text"
-            class="input-sm"
-            style="flex:3;"
+            class="image-caption-inline"
             value={block.caption || ''}
-            oninput={(e) => astStore.updateBlock(chapterIndex, bIdx, { caption: (e.target as HTMLInputElement).value })}
-            placeholder="Figure caption (optional)"
+            oninput={(e) => astStore.updateBlock(chapterIndex, bIdx, { caption: (e.target as HTMLInputElement).value }, true)}
+            placeholder="Figure caption (e.g. Figure 1: Architectural Map)..."
           />
         </div>
       </div>
 
     {:else if block.type === 'page_break'}
-      <div class="page-break-node-wrap">
-        <i class="ti ti-scissors"></i>
-        <span>Page Break ({block.break_type || 'standard'})</span>
+      <div class="page-break-fluid-rule">
+        <div class="page-break-line"></div>
+        <span class="page-break-pill">
+          <i class="ti ti-scissors"></i>
+          <span>Page Break</span>
+        </span>
+        <div class="page-break-line"></div>
       </div>
 
     {:else if block.type === 'comment'}
-      <div class="comment-node-wrap">
+      <div class="comment-fluid-wrap">
         <i class="ti ti-message-circle" style="color:var(--warning); margin-top:2px;"></i>
         <textarea
-          class="comment-textarea"
-          rows="2"
+          class="comment-inline-textarea"
+          rows="1"
           value={block.text || ''}
-          oninput={(e) => astStore.updateBlock(chapterIndex, bIdx, { text: (e.target as HTMLTextAreaElement).value })}
-          placeholder="Editorial note / critique..."
+          oninput={(e) => astStore.updateBlock(chapterIndex, bIdx, { text: (e.target as HTMLTextAreaElement).value }, true)}
+          placeholder="Editorial note / review comment..."
         ></textarea>
       </div>
     {/if}
@@ -268,18 +331,14 @@
     position: relative;
     display: flex;
     align-items: flex-start;
-    gap: 8px;
+    gap: 10px;
     padding: 3px 0;
     border-radius: 4px;
     transition: all 0.12s ease;
   }
 
-  .block-node-wrap:hover .block-gutter-handle {
-    opacity: 0.8;
-  }
-
-  .block-node-wrap.selected {
-    background: rgba(197, 160, 89, 0.03);
+  .block-node-wrap:hover .gutter-handle {
+    opacity: 0.7;
   }
 
   .block-node-wrap.drop-top {
@@ -290,29 +349,46 @@
     border-bottom: 2px solid var(--accent);
   }
 
-  .block-gutter-handle {
+  .block-gutter {
+    width: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    margin-top: 4px;
+    user-select: none;
+    flex-shrink: 0;
+  }
+
+  .gutter-handle {
     width: 20px;
-    height: 24px;
+    height: 22px;
     display: flex;
     align-items: center;
     justify-content: center;
     color: var(--text-muted);
     opacity: 0;
     cursor: grab;
-    user-select: none;
     border-radius: 3px;
-    transition: opacity 0.15s ease;
-    margin-top: 4px;
+    transition: all 0.12s ease;
   }
 
-  .block-gutter-handle:hover {
+  .gutter-handle:hover {
     color: var(--accent);
     background: rgba(197, 160, 89, 0.15);
     opacity: 1 !important;
   }
 
-  .block-gutter-handle:active {
-    cursor: grabbing;
+  .gutter-tag {
+    font-size: 0.6rem;
+    font-weight: 700;
+    color: var(--accent);
+    opacity: 0.5;
+    cursor: pointer;
+  }
+
+  .gutter-tag:hover {
+    opacity: 1;
   }
 
   .block-content-area {
@@ -322,197 +398,277 @@
 
   .block-editable {
     outline: none;
-    line-height: 1.65;
-    font-size: 1rem;
+    line-height: 1.7;
+    font-size: 1.05rem;
     color: var(--text-main);
     word-break: break-word;
     white-space: pre-wrap;
-    min-height: 28px;
+    min-height: 26px;
   }
 
   .block-editable[contenteditable]:empty:before {
     content: attr(data-placeholder);
     color: var(--text-muted);
-    opacity: 0.5;
+    opacity: 0.4;
     pointer-events: none;
   }
 
   .paragraph-node {
-    font-family: inherit;
+    margin-bottom: 0.4em;
   }
 
-  .heading-node-wrap {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin: 8px 0 4px 0;
-  }
-
-  .heading-badge {
-    font-size: 0.65rem;
-    font-weight: 700;
-    padding: 1px 4px;
-    border-radius: 3px;
-    background: rgba(197, 160, 89, 0.15);
-    color: var(--accent);
-  }
-
+  /* Unified Heading Styles */
   .heading-node {
     font-weight: 700;
     color: var(--text-main);
+    letter-spacing: -0.01em;
+    margin-top: 0.6em;
+    margin-bottom: 0.2em;
+    line-height: 1.3;
   }
 
-  .heading-node.level-1 { font-size: 1.45rem; }
-  .heading-node.level-2 { font-size: 1.25rem; }
-  .heading-node.level-3 { font-size: 1.1rem; }
+  .heading-node.level-1 { font-size: 1.75rem; }
+  .heading-node.level-2 { font-size: 1.4rem; }
+  .heading-node.level-3 { font-size: 1.15rem; }
 
-  .quote-node-wrap {
-    border-left: 3px solid var(--accent);
-    padding: 6px 0 6px 14px;
-    margin: 8px 0;
-    background: rgba(197, 160, 89, 0.04);
-    border-radius: 0 6px 6px 0;
+  /* Fluid Blockquote */
+  .quote-fluid-box {
+    border-left: 2.5px solid var(--accent);
+    padding: 6px 0 6px 16px;
+    margin: 10px 0;
+    background: rgba(197, 160, 89, 0.03);
+    border-radius: 0 4px 4px 0;
   }
 
   .quote-node {
     font-style: italic;
-    font-size: 1.02rem;
+    font-size: 1.05rem;
+    color: var(--text-main);
   }
 
-  .quote-author-row {
-    margin-top: 4px;
+  .quote-inline-author {
+    margin-top: 6px;
+    display: flex;
+    justify-content: flex-end;
   }
 
   .quote-author-input {
     background: transparent;
     border: none;
-    border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
     color: var(--text-muted);
-    font-size: 0.78rem;
-    padding: 2px 4px;
+    font-size: 0.82rem;
+    font-style: italic;
+    text-align: right;
     outline: none;
-    width: 220px;
+    width: 200px;
   }
 
-  .callout-node-wrap {
-    border-left: 4px solid var(--accent);
-    background: var(--card-bg);
+  /* Fluid Callout */
+  .callout-fluid-box {
+    border-left: 3.5px solid var(--accent);
+    background: rgba(197, 160, 89, 0.05);
     border-radius: 0 6px 6px 0;
-    padding: 10px 12px;
-    margin: 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
     display: flex;
     flex-direction: column;
     gap: 6px;
   }
 
-  .callout-header-row {
+  .callout-top-bar {
     display: flex;
     align-items: center;
     gap: 8px;
   }
 
-  .callout-type-select {
-    padding: 2px 6px;
-    font-size: 0.72rem;
+  .callout-type-pill {
+    padding: 1px 6px;
+    font-size: 0.7rem;
+    font-weight: 600;
     border-radius: 4px;
-    border: 1px solid var(--border-color);
-    background: var(--panel-bg);
-    color: var(--text-main);
+    border: 1px solid rgba(197, 160, 89, 0.25);
+    background: rgba(0, 0, 0, 0.2);
+    color: var(--accent);
+    outline: none;
+    cursor: pointer;
   }
 
-  .callout-title-input {
+  .callout-title-inline {
     flex: 1;
     background: transparent;
     border: none;
-    border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+    font-weight: 700;
+    font-size: 0.88rem;
     color: var(--text-main);
-    font-weight: 600;
-    font-size: 0.85rem;
     outline: none;
   }
 
-  .callout-body-textarea {
+  .callout-body-inline {
     background: transparent;
     border: none;
     color: var(--text-main);
-    font-size: 0.9rem;
-    line-height: 1.5;
+    font-size: 0.92rem;
+    line-height: 1.55;
     outline: none;
-    resize: vertical;
+    resize: none;
   }
 
-  .scene-break-node-wrap {
+  /* Fluid Scene Break */
+  .scene-break-fluid-wrap {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 14px;
-    padding: 12px 0;
+    padding: 14px 0;
+    margin: 6px 0;
   }
 
-  .scene-break-ornament {
-    font-size: 1.4rem;
+  .scene-break-ornament-btn {
+    font-size: 1.5rem;
+    color: var(--accent);
+    cursor: pointer;
+    padding: 4px 16px;
+    border-radius: 4px;
+    transition: all 0.15s ease;
+  }
+
+  .scene-break-ornament-btn:hover {
+    background: rgba(197, 160, 89, 0.12);
+    transform: scale(1.1);
+  }
+
+  .ornament-popover {
+    position: absolute;
+    top: 100%;
+    z-index: 50;
+    background: #18221b;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    border-radius: 6px;
+    padding: 6px;
+    display: flex;
+    gap: 6px;
+  }
+
+  .ornament-opt {
+    padding: 4px 8px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    color: var(--text-main);
+    font-size: 1.1rem;
+    cursor: pointer;
+  }
+
+  .ornament-opt:hover,
+  .ornament-opt.active {
+    background: rgba(197, 160, 89, 0.2);
+    border-color: rgba(197, 160, 89, 0.4);
     color: var(--accent);
   }
 
-  .scene-break-select {
-    padding: 2px 6px;
-    font-size: 0.75rem;
-    border-radius: 4px;
-    border: 1px solid var(--border-color);
-    background: var(--card-bg);
-    color: var(--text-main);
-  }
-
-  .image-node-wrap {
+  /* Fluid Image Figure */
+  .image-fluid-wrap {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 8px;
-    padding: 10px;
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 6px;
+    padding: 12px 0;
     margin: 8px 0;
   }
 
-  .image-preview {
-    max-height: 200px;
+  .fluid-image-preview {
+    max-height: 280px;
     max-width: 100%;
     object-fit: contain;
     border-radius: 4px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
   }
 
-  .page-break-node-wrap {
+  .image-placeholder-drop {
+    width: 100%;
+    height: 120px;
+    border: 2px dashed rgba(197, 160, 89, 0.3);
+    border-radius: 6px;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    padding: 10px 0;
-    color: var(--text-muted);
-    font-size: 0.78rem;
-    border-top: 1px dashed rgba(197, 160, 89, 0.3);
-    border-bottom: 1px dashed rgba(197, 160, 89, 0.3);
-    margin: 12px 0;
+    gap: 6px;
+    cursor: pointer;
+    background: rgba(0, 0, 0, 0.1);
+    transition: all 0.15s ease;
   }
 
-  .comment-node-wrap {
+  .image-placeholder-drop:hover {
+    border-color: var(--accent);
+    background: rgba(197, 160, 89, 0.05);
+  }
+
+  .image-caption-row {
+    width: 100%;
+    text-align: center;
+  }
+
+  .image-caption-inline {
+    width: 80%;
+    background: transparent;
+    border: none;
+    font-size: 0.82rem;
+    font-style: italic;
+    color: var(--text-muted);
+    text-align: center;
+    outline: none;
+  }
+
+  /* Fluid Page Break */
+  .page-break-fluid-rule {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 0;
+    margin: 8px 0;
+    user-select: none;
+  }
+
+  .page-break-line {
+    flex: 1;
+    height: 1px;
+    background: rgba(197, 160, 89, 0.2);
+  }
+
+  .page-break-pill {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px;
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(197, 160, 89, 0.15);
+    border-radius: 12px;
+  }
+
+  /* Fluid Editorial Comment */
+  .comment-fluid-wrap {
     display: flex;
     align-items: flex-start;
     gap: 8px;
-    padding: 8px 10px;
-    background: rgba(245, 158, 11, 0.06);
-    border-left: 3px solid var(--warning);
-    border-radius: 0 6px 6px 0;
-    margin: 6px 0;
+    padding: 6px 10px;
+    background: rgba(245, 158, 11, 0.05);
+    border-left: 2.5px solid var(--warning);
+    border-radius: 0 4px 4px 0;
+    margin: 4px 0;
   }
 
-  .comment-textarea {
+  .comment-inline-textarea {
     flex: 1;
     background: transparent;
     border: none;
-    color: var(--text-main);
-    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-size: 0.82rem;
     outline: none;
-    resize: vertical;
+    resize: none;
+    font-style: italic;
   }
 </style>

@@ -44,9 +44,17 @@
     document.execCommand(cmd, false, val);
     const selection = window.getSelection();
     if (selection && selection.rangeCount > 0) {
-      const parent = selection.anchorNode?.parentElement;
-      if (parent) {
-        parent.dispatchEvent(new Event('input', { bubbles: true }));
+      let node: Node | null = selection.anchorNode;
+      while (node && !(node as HTMLElement).isContentEditable && node.parentElement) {
+        node = node.parentElement;
+      }
+      if (node && (node as HTMLElement).isContentEditable) {
+        const text = (node as HTMLElement).innerHTML;
+        const bIdx = astStore.activeBlockIndex;
+        const cIdx = astStore.activeChapterIndex;
+        if (bIdx !== null) {
+          astStore.updateBlock(cIdx, bIdx, { text }, false);
+        }
       }
     }
     setTimeout(updateSelectionPosition, 50);
