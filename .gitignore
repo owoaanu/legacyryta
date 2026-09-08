@@ -48,6 +48,12 @@ scratch/test_out.*
 *.pdf
 *.epub
 
+# Tauri & Rust
+legacyryta/gui/frontend/src-tauri/target/
+legacyryta/gui/frontend/src-tauri/bin/legacyryta-core*
+legacyryta/gui/frontend/src-tauri/gen/
+*.spec
+
 # System
 .DS_Store
 Thumbs.db

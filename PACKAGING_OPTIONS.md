@@ -40,16 +40,34 @@ Package the application as a standard Python package wheel and distribute it on 
 
 ---
 
-## Approach 3: Electron / Tauri Frontend + PyInstaller Sidecar
-Create a fully customized desktop app shell in Electron (Node.js/Chromium) or Tauri (Rust/Webview2), packaging the Python server as an internal executable sidecar.
+## Approach 3: Tauri v2 Native Desktop Shell + PyInstaller Sidecar (Primary Multi-OS Solution)
+Creates a lightweight, polished, native desktop application using **Tauri v2 (Rust + native system Webview)** and a **PyInstaller-frozen Python sidecar** (`legacyryta-core`).
 
 ### Architecture
-- **Frontend App**: Electron or Tauri loads the UI and handles OS integration (menus, window frames, installers).
-- **Backend Sidecar**: The Python server is compiled using PyInstaller into an internal binary. When the desktop app opens, it spawns this binary as a background child process, communicating over HTTP.
+- **Desktop Shell (`src-tauri/`)**: Built with Rust & Tauri v2. Provides native window management, high-DPI scaling, native menus, dock icons, and automatic cleanup of child processes upon exit.
+- **Python Sidecar (`legacyryta/desktop_server.py`)**: Packaged via PyInstaller into an OS-native binary (`legacyryta-core-<target-triple>`). Discovers an open port on localhost, emits a handshake to Tauri, and launches the FastAPI backend without requiring Python or Node.js on the client's OS.
+- **Frontend App**: Built with Svelte 5 + Vite, rendered inside the native system webview with full offline capability.
+- **Multi-OS Installer Output**:
+  - **Linux**: Debian packages (`.deb`) and portable `.AppImage`
+  - **Windows**: Microsoft Installer (`.msi`) and NSIS installer (`.exe`)
+  - **macOS**: Apple Disk Image (`.dmg`) and `.app` bundles
+
+### How to Build
+```bash
+# Automated single-command build:
+./scripts/package_app.sh
+
+# Or step-by-step:
+npm --prefix legacyryta/gui/frontend run build
+python scripts/build_sidecar.py
+npm --prefix legacyryta/gui/frontend run desktop:build
+```
+
+### Automated CI/CD
+A GitHub Actions workflow is located in `.github/workflows/desktop-release.yml` to automatically compile native installers for Ubuntu, Windows, and macOS on every release tag.
 
 ### Pros
-- **Maximum Polish**: Complete control over installers, desktop icons, auto-updating, menus, and window Chrome.
-- **Consistency**: Under Electron, the exact same Chromium version is guaranteed for all clients.
-
-### Cons
-- **High Complexity**: Large codebase overhead, double the dependencies (Node + Python), and heavy download footprint.
+- **True Standalone**: Zero dependencies on the target computer. Works completely offline.
+- **Ultra-light Footprint**: Uses the OS native web engine (WebKit / WebView2); binary size is a fraction of Electron.
+- **Robust Multi-OS Installers**: Native `.deb`, `.AppImage`, `.msi`, `.exe`, and `.dmg`.
+- **Zero Orphan Processes**: Process supervision guarantees clean sidecar termination when the window closes.
