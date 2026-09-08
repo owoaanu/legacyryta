@@ -238,6 +238,7 @@ class Metadata(BaseModel):
     publisher_logo: Optional[str] = None
     series_name: Optional[str] = None
     series_number: Optional[str] = None
+    series_total: Optional[str] = None
     cover_image: Optional[str] = None
     back_cover_image: Optional[str] = None
     description: Optional[str] = None
@@ -280,6 +281,16 @@ class StyleConfig(BaseModel):
     paragraph_indent: float = Field(default=1.5)       # em units, first-line indent
     paragraph_spacing: float = Field(default=0.0)      # pt, block-paragraph spacing mode
     text_alignment: str = Field(default="justify")     # justify, left, right, center
+    # Widow & Orphan prevention (FEAT-004)
+    widow_prevention: bool = Field(default=True)
+    orphan_prevention: bool = Field(default=True)
+    widows_cost: int = Field(default=100)              # 0 to 100% penalty
+    orphans_cost: int = Field(default=100)             # 0 to 100% penalty
+    # Hyphenation & Language (FEAT-016)
+    hyphenate: bool = Field(default=True)
+    hyphenate_lang: str = Field(default="en")
+    # Localization & RTL Global Typesetting (FEAT-018)
+    direction: str = Field(default="ltr")  # ltr, rtl
     # Scene breaks
     scene_break_style: str = Field(default="ornament") # blank, asterisks, ornament, line, image
     scene_break_ornament: str = Field(default="\u2042")  # default: ⁂ (asterism)
@@ -427,6 +438,10 @@ class Chapter(BaseModel):
     blocks: List[BlockNode] = Field(default_factory=list)
     align: Optional[str] = None  # left, center, right, justify
     line_height: Optional[float] = None
+    synopsis: Optional[str] = ""
+    pov_character: Optional[str] = ""
+    color_label: Optional[str] = "amber"
+    status: Optional[str] = "draft"  # idea, draft, revised, final
 
 class TOCItem(BaseModel):
     chapter_index: int
@@ -434,9 +449,38 @@ class TOCItem(BaseModel):
     visible: bool = True
     level: int = 1
 
+class CharacterEntry(BaseModel):
+    id: str
+    name: str
+    role: str = ""
+    notes: str = ""
+    tags: List[str] = Field(default_factory=list)
+    traits: List[str] = Field(default_factory=list)
+    image: Optional[str] = None  # base64 or path
+
+class LocationEntry(BaseModel):
+    id: str
+    name: str
+    desc: str = ""
+    tags: List[str] = Field(default_factory=list)
+
+class PlotThreadEntry(BaseModel):
+    id: str
+    title: str
+    notes: str = ""
+    status: str = "active"  # active, resolved, abandoned
+
+class StoryBible(BaseModel):
+    characters: List[CharacterEntry] = Field(default_factory=list)
+    locations: List[LocationEntry] = Field(default_factory=list)
+    plot_threads: List[PlotThreadEntry] = Field(default_factory=list)
+    scratchpad: str = ""
+
 class BookAST(BaseModel):
     metadata: Metadata = Field(default_factory=Metadata)
     styling: StyleConfig = Field(default_factory=StyleConfig)
     chapters: List[Chapter] = Field(default_factory=list)
     toc: List[TOCItem] = Field(default_factory=list)
+    story_bible: StoryBible = Field(default_factory=StoryBible)
+
 

@@ -99,20 +99,112 @@ def validate_ast_preflight(ast: BookAST) -> Dict[str, Any]:
         passed.append("Page count aligns with 4-page POD printing signature blocks")
 
     # 5. Image & Asset check
-    image_count = sum(1 for ch in ast.chapters for b in ch.blocks if b.type == "image")
+    image_count = sum(1 for ch in ast.chapters for b in ch.blocks if getattr(b, 'type', '') == "image")
     if image_count > 0:
         warnings.append({
             "code": "IMAGE_DPI_CHECK",
-            "message": f"Manuscript contains {image_count} embedded image(s). Ensure all raster images are at least 300 DPI for crisp print quality."
+            "title": "Embedded Image DPI Verification",
+            "message": f"Manuscript contains {image_count} embedded image(s). Ensure all raster images are at least 300 DPI for crisp print quality.",
+            "level": "warning",
+            "recommendation": "Export high-resolution assets before final print production."
+        })
+
+    # 6. Typography & Formatting Audit (FEAT-014)
+    straight_double_quotes = 0
+    straight_single_quotes = 0
+    double_hyphens = 0
+    triple_dots = 0
+    empty_chapters = []
+    excessive_blanks = 0
+
+    for idx, ch in enumerate(ast.chapters):
+        ch_title = ch.title or f"Chapter {idx + 1}"
+        ch_word_count = 0
+        consecutive_blanks = 0
+        
+        if not ch.blocks:
+            empty_chapters.append(ch_title)
+            continue
+
+        for block in ch.blocks:
+            texts = []
+            if hasattr(block, "text") and isinstance(block.text, str):
+                texts.append(block.text)
+            if hasattr(block, "body") and isinstance(block.body, str):
+                texts.append(block.body)
+            if hasattr(block, "title") and isinstance(block.title, str):
+                texts.append(block.title)
+
+            full_block_text = " ".join(texts).strip()
+            if not full_block_text:
+                consecutive_blanks += 1
+                if consecutive_blanks > 1:
+                    excessive_blanks += 1
+            else:
+                consecutive_blanks = 0
+                ch_word_count += len(full_block_text.split())
+
+            for t in texts:
+                straight_double_quotes += t.count('"')
+                straight_single_quotes += t.count("'")
+                double_hyphens += t.count("--")
+                triple_dots += t.count("...")
+
+        if ch_word_count == 0:
+            empty_chapters.append(ch_title)
+
+    total_straight_quotes = straight_double_quotes + straight_single_quotes
+    has_typography_issues = (total_straight_quotes > 0 or double_hyphens > 0 or triple_dots > 0)
+
+    if has_typography_issues:
+        warnings.append({
+            "code": "TYPOGRAPHY_UNPOLISHED",
+            "title": "Unpolished Typography",
+            "message": f"Detected {total_straight_quotes} straight quote(s), {double_hyphens} double hyphen(s), and {triple_dots} unencoded ellipsis sequence(s).",
+            "level": "warning",
+            "recommendation": "Use 1-click 'Fix All Typography' below to automatically normalize quotes, dashes, and ellipses to publishing standards."
+        })
+    else:
+        passed.append("Typography audit: all quotes, dashes, and ellipses follow publishing standards")
+
+    if empty_chapters:
+        warnings.append({
+            "code": "EMPTY_CHAPTERS",
+            "title": "Empty Chapters / Sections",
+            "message": f"Found {len(empty_chapters)} section(s) with no body text: {', '.join(empty_chapters[:3])}{'...' if len(empty_chapters) > 3 else ''}.",
+            "level": "warning",
+            "recommendation": "Write content for empty sections or remove unused sections before publication."
+        })
+
+    if excessive_blanks > 0:
+        warnings.append({
+            "code": "EXCESSIVE_BLANK_PARAGRAPHS",
+            "title": "Excessive Empty Paragraphs",
+            "message": f"Detected {excessive_blanks} consecutive blank paragraph(s) which may cause uneven vertical gaps in print.",
+            "level": "warning",
+            "recommendation": "Use scene breaks or paragraph spacing styles rather than blank Enter keys."
         })
 
     is_compliant = len(issues) == 0
 
     return {
         "is_compliant": is_compliant,
+        "compliant": is_compliant,
+        "paper_size": style.paper_size,
         "estimated_pages": estimated_pages,
         "total_words": total_words,
         "min_recommended_gutter": min_gutter,
+        "has_typography_issues": has_typography_issues,
+        "typography": {
+            "straight_quotes": total_straight_quotes,
+            "straight_double_quotes": straight_double_quotes,
+            "straight_single_quotes": straight_single_quotes,
+            "double_hyphens": double_hyphens,
+            "triple_dots": triple_dots,
+            "empty_chapters": len(empty_chapters),
+            "excessive_blanks": excessive_blanks,
+            "has_issues": has_typography_issues
+        },
         "issues": issues,
         "warnings": warnings,
         "passed": passed

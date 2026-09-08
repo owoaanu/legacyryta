@@ -36,6 +36,70 @@
     });
 
     list.push({
+      id: 'house-style',
+      title: 'Check House Style & Consistency',
+      category: 'Audit',
+      icon: 'ti-spellcheck',
+      action: () => uiStore.openModal('house_style')
+    });
+
+    list.push({
+      id: 'cover-studio',
+      title: 'Open POD Wrap-Around Cover Studio (FEAT-012)',
+      category: 'Design',
+      icon: 'ti-book-2',
+      action: () => uiStore.openModal('cover_studio')
+    });
+
+    list.push({
+      id: 'distribution-packager',
+      title: '1-Click POD Submission Packager & Audit (FEAT-015)',
+      category: 'Distribution',
+      icon: 'ti-package',
+      action: () => uiStore.openModal('distribution')
+    });
+
+    list.push({
+      id: 'collaboration-hub',
+      title: 'Toggle Real-Time Collaboration & Presence Hub (FEAT-011)',
+      category: 'Collaboration',
+      icon: 'ti-users',
+      action: () => uiStore.toggleCollaboration()
+    });
+
+    list.push({
+      id: 'corkboard-view',
+      title: 'Open Corkboard & Index Card Outline',
+      category: 'View',
+      icon: 'ti-layout-board',
+      action: () => uiStore.setViewMode('corkboard')
+    });
+
+    list.push({
+      id: 'reader-simulator',
+      title: 'Simulate E-Reader (Kindle / iPad / Kobo / Phone)',
+      category: 'View',
+      icon: 'ti-device-tablet',
+      action: () => uiStore.openModal('reader_simulator')
+    });
+
+    list.push({
+      id: 'analytics',
+      title: 'View Manuscript Reading Analytics & Readability',
+      category: 'Analytics',
+      icon: 'ti-chart-dots',
+      action: () => uiStore.openModal('analytics')
+    });
+
+    list.push({
+      id: 'ai-outliner',
+      title: 'AI Narrative & Chapter Outliner',
+      category: 'AI',
+      icon: 'ti-sparkles',
+      action: () => uiStore.openModal('ai')
+    });
+
+    list.push({
       id: 'snapshots',
       title: 'Manuscript Snapshots & Versioning',
       category: 'History',

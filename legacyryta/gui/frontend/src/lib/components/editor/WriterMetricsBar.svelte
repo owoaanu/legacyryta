@@ -138,6 +138,15 @@
     </button>
 
     <button
+      class="cockpit-btn"
+      onclick={() => astStore.polishTypography()}
+      title="Polish smart quotes, em-dashes (—), and ellipses (…)"
+    >
+      <i class="ti ti-typography"></i>
+      <span>Smart Quotes</span>
+    </button>
+
+    <button
       class="cockpit-btn {storyBibleOpen ? 'active' : ''}"
       onclick={onToggleStoryBible}
       title="Story Bible & Scratchpad Companion"

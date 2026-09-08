@@ -119,6 +119,9 @@ def compile_epub(ast: BookAST, output_epub_path: str) -> str:
     manifest_items = []
     spine_items = []
     extra_zip_files = [] # tuples of (zip_path, bytes_content)
+    is_rtl = getattr(ast.styling, "direction", "ltr") == "rtl"
+    dir_attr = ' dir="rtl"' if is_rtl else ""
+    spine_dir_attr = ' page-progression-direction="rtl"' if is_rtl else ""
 
     # 2. Cover image & cover page processing
     has_cover = False
@@ -151,7 +154,7 @@ def compile_epub(ast: BookAST, output_epub_path: str) -> str:
                 # Build Cover XHTML page
                 cover_xhtml = f"""<?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="{ast.metadata.language}" lang="{ast.metadata.language}">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="{ast.metadata.language}" lang="{ast.metadata.language}"{dir_attr}>
 <head>
   <meta charset="utf-8" />
   <title>Cover</title>
@@ -221,6 +224,7 @@ body {{
   margin: 5% 5%;
   color: inherit;
   background-color: inherit;
+  {"direction: rtl; text-align: right;" if is_rtl else ""}
 }}
 
 h1, h2, h3, h4, h5, h6 {{
@@ -229,6 +233,23 @@ h1, h2, h3, h4, h5, h6 {{
   font-weight: bold;
   margin-top: 1.5em;
   margin-bottom: 0.5em;
+}}
+
+div.chapter-heading-image {{
+  text-align: center;
+  margin-top: 5%;
+  margin-bottom: 1.5em;
+}}
+
+div.chapter-heading-image img {{
+  max-width: 45%;
+  max-height: 180px;
+  height: auto;
+  display: inline-block;
+}}
+
+div.chapter-heading-image + h1.chapter-title {{
+  margin-top: 0.5em;
 }}
 
 h1.chapter-title {{
@@ -439,7 +460,7 @@ aside[epub|type="footnote"] {{
     toc_html = "\n        ".join(flat_toc)
     nav_xhtml = f"""<?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="{ast.metadata.language}" lang="{ast.metadata.language}">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="{ast.metadata.language}" lang="{ast.metadata.language}"{dir_attr}>
 <head>
   <meta charset="utf-8" />
   <title>Table of Contents</title>
@@ -517,6 +538,42 @@ aside[epub|type="footnote"] {{
         elif top_numbering == "words":
             prefix_title = f"Chapter {int_to_word(ch_num)}: "
             
+        heading_img_tag = ""
+        if getattr(chapter, "heading_image", None):
+            try:
+                h_src = chapter.heading_image
+                h_mime = "image/png"
+                h_ext = "png"
+                if h_src.startswith("data:"):
+                    header, base64_data = h_src.split(",", 1)
+                    if "jpeg" in header or "jpg" in header:
+                        h_mime = "image/jpeg"
+                        h_ext = "jpg"
+                    elif "webp" in header:
+                        h_mime = "image/webp"
+                        h_ext = "webp"
+                    h_bytes = base64.b64decode(base64_data)
+                elif os.path.exists(h_src):
+                    lower_src = h_src.lower()
+                    if lower_src.endswith(".jpg") or lower_src.endswith(".jpeg"):
+                        h_mime = "image/jpeg"
+                        h_ext = "jpg"
+                    elif lower_src.endswith(".webp"):
+                        h_mime = "image/webp"
+                        h_ext = "webp"
+                    with open(h_src, "rb") as hf:
+                        h_bytes = hf.read()
+                else:
+                    h_bytes = None
+
+                if h_bytes:
+                    h_filename = f"images/heading_{ch_num}.{h_ext}"
+                    extra_zip_files.append((f"OEBPS/{h_filename}", h_bytes))
+                    manifest_items.append(f'<item id="heading_img_{ch_num}" href="{h_filename}" media-type="{h_mime}"/>')
+                    heading_img_tag = f'<div class="chapter-heading-image"><img src="{h_filename}" alt="Chapter Art" /></div>\n    '
+            except Exception:
+                pass
+
         full_chapter_title = f"{prefix_title}{chapter.title}"
         subtitle_tag = f'<p class="chapter-subtitle">{escape_html(chapter.subtitle)}</p>' if chapter.subtitle else ''
         
@@ -524,7 +581,7 @@ aside[epub|type="footnote"] {{
         
         content = f"""<?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="{ast.metadata.language}" lang="{ast.metadata.language}">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="{ast.metadata.language}" lang="{ast.metadata.language}"{dir_attr}>
 <head>
   <meta charset="utf-8" />
   <title>{xml.sax.saxutils.escape(full_chapter_title)}</title>
@@ -532,7 +589,7 @@ aside[epub|type="footnote"] {{
 </head>
 <body>
   <section epub:type="{epub_type}" role="{doc_role}" class="chapter">
-    <h1 class="chapter-title">{xml.sax.saxutils.escape(full_chapter_title)}</h1>
+    {heading_img_tag}<h1 class="chapter-title">{xml.sax.saxutils.escape(full_chapter_title)}</h1>
     {subtitle_tag}
     {"".join(blocks_xhtml)}
   </section>
@@ -593,7 +650,7 @@ aside[epub|type="footnote"] {{
     <item id="stylesheet" href="style.css" media-type="text/css"/>
     {manifest_str}
   </manifest>
-  <spine toc="ncx">
+  <spine toc="ncx"{spine_dir_attr}>
     <itemref idref="nav"/>
     {spine_str}
   </spine>

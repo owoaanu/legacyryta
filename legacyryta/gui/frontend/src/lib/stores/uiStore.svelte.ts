@@ -1,6 +1,6 @@
 export type RailPanelId = 'meta' | 'presets' | 'page' | 'typography' | 'paragraphs' | 'prefix' | null;
-export type ModalId = 'designer' | 'preflight' | 'snapshots' | 'preferences' | 'guide' | 'ai' | 'cropper' | null;
-export type ViewMode = 'split' | 'editor' | 'preview';
+export type ModalId = 'designer' | 'preflight' | 'snapshots' | 'preferences' | 'guide' | 'ai' | 'cropper' | 'house_style' | 'analytics' | 'reader_simulator' | 'cover_studio' | 'distribution' | null;
+export type ViewMode = 'split' | 'editor' | 'preview' | 'corkboard';
 export type CompileTarget = 'print' | 'ecopy' | 'epub';
 export type CropTarget = 'cover_image' | 'back_cover_image' | 'publisher_logo';
 
@@ -11,8 +11,12 @@ export interface CropperState {
   isFreeform: boolean;
 }
 
+export type InspectorTab = 'style' | 'page' | 'meta';
+
 class UIStore {
   activeRailPanel = $state<RailPanelId>(null);
+  inspectorOpen = $state<boolean>(false);
+  activeInspectorTab = $state<InspectorTab>('style');
   theme = $state<'dark' | 'light'>('dark');
   viewMode = $state<ViewMode>('split');
   compileTarget = $state<CompileTarget>('print');
@@ -24,6 +28,7 @@ class UIStore {
   isLoading = $state<boolean>(false);
   loadingText = $state<string>('Processing...');
   toast = $state<{ message: string; type: 'success' | 'error' | 'info'; id: number } | null>(null);
+  collaborationOpen = $state<boolean>(false);
 
   cropper = $state<CropperState>({
     imageSrc: '',
@@ -89,11 +94,42 @@ class UIStore {
     this.commandPaletteOpen = !this.commandPaletteOpen;
   }
 
+  toggleCollaboration() {
+    this.collaborationOpen = !this.collaborationOpen;
+  }
+
+  setCollaborationOpen(open: boolean) {
+    this.collaborationOpen = open;
+  }
+
+  toggleInspector(tab?: InspectorTab) {
+    if (tab) {
+      if (this.inspectorOpen && this.activeInspectorTab === tab) {
+        this.inspectorOpen = false;
+      } else {
+        this.activeInspectorTab = tab;
+        this.inspectorOpen = true;
+      }
+    } else {
+      this.inspectorOpen = !this.inspectorOpen;
+    }
+  }
+
+  setInspectorOpen(open: boolean) {
+    this.inspectorOpen = open;
+  }
+
+  setInspectorTab(tab: InspectorTab) {
+    this.activeInspectorTab = tab;
+    this.inspectorOpen = true;
+  }
+
   toggleFocusMode() {
     this.focusMode = !this.focusMode;
     if (this.focusMode) {
       this.sidebarCollapsed = true;
       this.activeRailPanel = null;
+      this.inspectorOpen = false;
     }
   }
 

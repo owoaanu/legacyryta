@@ -8,18 +8,19 @@ import urllib.request
 from datetime import datetime
 from typing import Dict, Any, List, Optional
 
-from fastapi import FastAPI, UploadFile, File, HTTPException
+from fastapi import FastAPI, UploadFile, File, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.responses import HTMLResponse, FileResponse, StreamingResponse
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from legacyryta.models.ast import BookAST, Chapter, Metadata, StyleConfig, TOCItem, Footnote, CodeBlock, PageBreak
+from legacyryta.models.ast import BookAST, Chapter, Metadata, StyleConfig, TOCItem, Footnote, CodeBlock, PageBreak, StoryBible
 from legacyryta.parser.md_parser import parse_markdown_to_ast
 from legacyryta.parser.docx_parser import parse_docx_to_ast
 from legacyryta.print_engine.typst_builder import compile_pdf
 from legacyryta.epub_engine.epub_builder import compile_epub
 from legacyryta.styles.presets import PRESETS, get_preset
+from legacyryta.parser.typography import polish_ast_typography
 
 from legacyryta.paths import get_fonts_dir, get_presets_path, get_autosave_path
 
@@ -352,6 +353,15 @@ def delete_autosave():
         except Exception:
             pass
     return {"status": "not_found"}
+ 
+@app.post("/api/ast/polish-typography")
+def polish_typography_endpoint(ast_data: BookAST):
+    """Polishes typography (smart quotes, em-dashes, ellipses) across the manuscript."""
+    try:
+        polished = polish_ast_typography(ast_data)
+        return {"status": "success", "ast": polished}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to polish typography: {str(e)}")
 
 @app.post("/api/project/export")
 async def export_project(ast_data: BookAST):
@@ -429,10 +439,11 @@ async def import_project(file: UploadFile = File(...)):
         raise HTTPException(status_code=400, detail=f"Failed to import project: {str(e)}")
 
 
-# Phase 6 Extensions: POD Pre-flight, Versioning Snapshots, AI Assistant
+# Phase 6 Extensions: POD Pre-flight, Versioning Snapshots, AI Assistant & Print Economics
 from legacyryta.preflight.pod_validator import validate_ast_preflight
 from legacyryta.versioning.snapshot_manager import snapshot_manager
-from legacyryta.ai.gemini_assistant import process_ai_assistance
+from legacyryta.ai.gemini_assistant import process_ai_assistance, generate_chapter_outline
+from legacyryta.calculator.print_cost import estimate_book_print_economics
 
 @app.post("/api/preflight")
 def run_preflight_endpoint(ast_data: BookAST):
@@ -443,30 +454,33 @@ class SnapshotRequest(BaseModel):
     ast: BookAST
     label: Optional[str] = None
 
-@app.get("/api/versioning/snapshots")
-def list_snapshots_endpoint():
-    """Lists all saved manuscript snapshots."""
-    return {"snapshots": snapshot_manager.list_snapshots()}
-
-@app.post("/api/versioning/snapshots")
+@app.post("/api/snapshots")
 def create_snapshot_endpoint(req: SnapshotRequest):
-    """Creates a new manuscript snapshot restore point."""
-    return snapshot_manager.create_snapshot(req.ast, req.label)
+    """Saves a manuscript snapshot for version history."""
+    try:
+        return snapshot_manager.create_snapshot(req.ast, req.label)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
 
-@app.delete("/api/versioning/snapshots/{snap_id}")
-def delete_snapshot_endpoint(snap_id: str):
-    """Deletes a manuscript snapshot."""
-    success = snapshot_manager.delete_snapshot(snap_id)
-    if not success:
+@app.get("/api/snapshots")
+def list_snapshots_endpoint():
+    """Lists all saved snapshots for the active manuscript."""
+    return snapshot_manager.list_snapshots()
+
+@app.get("/api/snapshots/{snap_id}")
+def get_snapshot_endpoint(snap_id: str):
+    """Retrieves full BookAST for a specific snapshot."""
+    snap = snapshot_manager.get_snapshot(snap_id)
+    if not snap:
         raise HTTPException(status_code=404, detail="Snapshot not found")
-    return {"status": "success"}
+    return snap
 
-class CompareRequest(BaseModel):
+class CompareSnapshotsRequest(BaseModel):
     snap_id_a: str
     snap_id_b: str
 
-@app.post("/api/versioning/compare")
-def compare_snapshots_endpoint(req: CompareRequest):
+@app.post("/api/snapshots/compare")
+def compare_snapshots_endpoint(req: CompareSnapshotsRequest):
     """Generates a text diff between two manuscript snapshots."""
     try:
         return snapshot_manager.compare_snapshots(req.snap_id_a, req.snap_id_b)
@@ -474,12 +488,286 @@ def compare_snapshots_endpoint(req: CompareRequest):
         raise HTTPException(status_code=400, detail=str(e))
 
 class AIActionRequest(BaseModel):
-    action: str # polish, summarize, tone, pacing
+    action: str # polish, summarize, tone, pacing, expand, condense, rewrite, continue, chapter_hook, dialogue_check
     text: str
     option: Optional[str] = ""
+    story_bible: Optional[Dict[str, Any]] = None
 
 @app.post("/api/ai/assist")
 def ai_assist_endpoint(req: AIActionRequest):
-    """Processes AI manuscript assistance actions."""
-    return process_ai_assistance(req.action, req.text, req.option)
+    """Processes in-editor AI manuscript assistance actions."""
+    return process_ai_assistance(req.action, req.text, req.option, req.story_bible)
+
+class AIOutlineRequest(BaseModel):
+    premise: str
+    genre: Optional[str] = "Fiction"
+    chapter_count: Optional[int] = 5
+    story_bible: Optional[Dict[str, Any]] = None
+
+@app.post("/api/ai/outline")
+def ai_outline_endpoint(req: AIOutlineRequest):
+    """Generates a structured chapter outline with Story Bible awareness."""
+    return generate_chapter_outline(req.premise, req.genre, req.chapter_count, req.story_bible)
+
+class PrintCostRequest(BaseModel):
+    page_count: int
+    retail_price: Optional[float] = None
+    paper_type: Optional[str] = "white"
+    binding: Optional[str] = "paperback"
+    interior_type: Optional[str] = "black_white"
+    currency: Optional[str] = "USD"
+
+@app.post("/api/calculator/print-cost")
+def print_cost_endpoint(req: PrintCostRequest):
+    """Calculates POD manufacturing costs and spine width for KDP & IngramSpark."""
+    return estimate_book_print_economics(
+        page_count=req.page_count,
+        retail_price=req.retail_price,
+        paper_type=req.paper_type,
+        binding=req.binding,
+        interior_type=req.interior_type,
+        currency=req.currency
+    )
+
+# Phase 3 Extensions: House Style Auditor, Preset Sharing, Series Bible
+from legacyryta.preflight.style_checker import audit_house_style, unify_house_style_term
+
+@app.post("/api/preflight/house-style")
+def house_style_audit_endpoint(ast_data: BookAST):
+    """Audits manuscript for proper noun spelling variations and compound inconsistencies."""
+    return audit_house_style(ast_data)
+
+class UnifyHouseStyleRequest(BaseModel):
+    ast: BookAST
+    target_term: str
+    replacement_term: str
+
+@app.post("/api/preflight/house-style/unify")
+def house_style_unify_endpoint(req: UnifyHouseStyleRequest):
+    """Replaces a target spelling variation across the entire manuscript."""
+    updated_ast, count = unify_house_style_term(req.ast, req.target_term, req.replacement_term)
+    return {"ast": updated_ast.model_dump(), "count": count}
+
+@app.get("/api/presets/export/{name}")
+def export_preset_endpoint(name: str):
+    """Exports a style preset configuration as JSON."""
+    name_clean = name.lower().strip()
+    preset_obj = PRESETS.get(name_clean)
+    if not preset_obj:
+        raise HTTPException(status_code=404, detail=f"Preset '{name}' not found")
+    return preset_obj.model_dump()
+
+class ImportPresetRequest(BaseModel):
+    preset_name: str
+    style: StyleConfig
+
+@app.post("/api/presets/import")
+def import_preset_endpoint(req: ImportPresetRequest):
+    """Imports or updates a style preset configuration."""
+    name_clean = req.preset_name.lower().strip()
+    PRESETS[name_clean] = req.style
+    return {"status": "success", "preset_name": name_clean, "style": req.style.model_dump()}
+
+@app.post("/api/series/export-bible")
+def export_series_bible_endpoint(ast_data: BookAST):
+    """Exports the Story Bible for cross-book series synchronization."""
+    return {
+        "series_name": ast_data.metadata.series_name,
+        "story_bible": ast_data.story_bible.model_dump()
+    }
+
+class ImportSeriesBibleRequest(BaseModel):
+    ast: BookAST
+    story_bible_data: Dict[str, Any]
+
+@app.post("/api/series/import-bible")
+def import_series_bible_endpoint(req: ImportSeriesBibleRequest):
+    """Merges a shared Series Bible into the current manuscript."""
+    try:
+        new_bible = StoryBible.model_validate(req.story_bible_data)
+        req.ast.story_bible = new_bible
+        return {"status": "success", "ast": req.ast.model_dump()}
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=f"Invalid Series Bible: {str(e)}")
+
+# Phase 4 Extensions: Reading Statistics & Analytics Dashboard
+from legacyryta.analytics.reading_stats import analyze_manuscript_reading_stats
+
+@app.post("/api/analytics/reading-stats")
+def reading_stats_endpoint(ast_data: BookAST):
+    """Computes comprehensive reading statistics, readability scores, and dialogue ratio."""
+    return analyze_manuscript_reading_stats(ast_data)
+
+# Phase 5 Extensions: Wrap Cover Studio, POD Submission Packager, Real-time Collaboration Hub
+import uuid
+from legacyryta.cover.cover_generator import (
+    calculate_cover_dimensions,
+    generate_isbn13_barcode_svg,
+    compile_wrap_cover_pdf,
+)
+from legacyryta.distribution.kdp_packager import (
+    audit_submission_readiness,
+    build_distribution_package,
+)
+from legacyryta.collaboration.session_hub import session_hub
+
+class CoverDimensionRequest(BaseModel):
+    trim_size: str = "6x9"
+    page_count: int = 250
+    paper_type: str = "cream_55"
+    binding: str = "paperback"
+    bleed: float = 0.125
+
+@app.post("/api/cover/calculate-dimensions")
+def cover_dimensions_endpoint(req: CoverDimensionRequest):
+    """Calculates POD wrap cover geometry, spine width, and safety guides."""
+    return calculate_cover_dimensions(
+        trim_size=req.trim_size,
+        page_count=req.page_count,
+        paper_type=req.paper_type,
+        binding=req.binding,
+        bleed=req.bleed,
+    )
+
+class BarcodeRequest(BaseModel):
+    isbn: str = "9781234567897"
+    price_code: Optional[str] = None
+    width_in: float = 2.0
+    height_in: float = 1.2
+
+@app.post("/api/cover/generate-barcode")
+def generate_barcode_endpoint(req: BarcodeRequest):
+    """Generates a crisp, vector SVG EAN-13 / ISBN-13 barcode with human-readable text."""
+    svg = generate_isbn13_barcode_svg(
+        isbn=req.isbn,
+        price_code=req.price_code,
+        width_in=req.width_in,
+        height_in=req.height_in,
+    )
+    return {"svg": svg, "isbn": req.isbn}
+
+class CoverCompileRequest(BaseModel):
+    title: str = "Untitled Book"
+    subtitle: Optional[str] = ""
+    author: str = "Author Name"
+    blurb: Optional[str] = ""
+    author_bio: Optional[str] = ""
+    publisher: Optional[str] = ""
+    isbn: Optional[str] = "9781234567897"
+    trim_size: str = "6x9"
+    page_count: int = 250
+    paper_type: str = "cream_55"
+    binding: str = "paperback"
+    background_color: str = "#111827"
+    spine_color: Optional[str] = None
+    show_guides: bool = False
+
+@app.post("/api/cover/compile-wrap")
+def compile_wrap_endpoint(req: CoverCompileRequest):
+    """Compiles a print-ready full wrap-around cover PDF with Typst."""
+    dims = calculate_cover_dimensions(
+        trim_size=req.trim_size,
+        page_count=req.page_count,
+        paper_type=req.paper_type,
+        binding=req.binding,
+    )
+    cover_dict = {
+        "title": req.title,
+        "subtitle": req.subtitle or "",
+        "author": req.author,
+        "blurb": req.blurb or "",
+        "author_bio": req.author_bio or "",
+        "publisher": req.publisher or "",
+        "isbn": req.isbn or "9781234567897",
+        "background_color": req.background_color,
+        "spine_color": req.spine_color or req.background_color,
+    }
+    with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as tmp_pdf:
+        pdf_path = tmp_pdf.name
+
+    try:
+        compile_wrap_cover_pdf(cover_dict, dims, pdf_path, show_guides=req.show_guides)
+        with open(pdf_path, "rb") as f:
+            pdf_bytes = f.read()
+        return StreamingResponse(
+            io.BytesIO(pdf_bytes),
+            media_type="application/pdf",
+            headers={"Content-Disposition": 'attachment; filename="wrap_cover.pdf"'},
+        )
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Cover compilation failed: {str(e)}")
+    finally:
+        if os.path.exists(pdf_path):
+            try:
+                os.remove(pdf_path)
+            except Exception:
+                pass
+
+class DistributionAuditRequest(BaseModel):
+    ast: BookAST
+    target_platform: str = "kdp"
+
+@app.post("/api/distribution/audit")
+def distribution_audit_endpoint(req: DistributionAuditRequest):
+    """Executes a 7-point commercial preflight audit for Amazon KDP & IngramSpark."""
+    report = audit_submission_readiness(req.ast, target_platform=req.target_platform)
+    return report
+
+class DistributionPackageRequest(BaseModel):
+    ast: BookAST
+    target_platform: str = "kdp"
+    cover_config: Optional[Dict[str, Any]] = None
+
+@app.post("/api/distribution/package")
+def distribution_package_endpoint(req: DistributionPackageRequest):
+    """Compiles interior PDF, wrap cover PDF, EPUB, metadata JSON, and report HTML into a ZIP."""
+    try:
+        zip_bytes = build_distribution_package(
+            ast=req.ast,
+            cover_config=req.cover_config,
+            target_platform=req.target_platform,
+        )
+        safe_title = "".join(c for c in req.ast.metadata.title if c.isalnum() or c in (" ", "_", "-")).strip().replace(" ", "_")
+        filename = f"{safe_title or 'Manuscript'}_POD_Distribution_Package.zip"
+        return StreamingResponse(
+            io.BytesIO(zip_bytes),
+            media_type="application/zip",
+            headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+        )
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Package assembly failed: {str(e)}")
+
+@app.websocket("/ws/session/{project_id}")
+async def websocket_session_endpoint(
+    websocket: WebSocket,
+    project_id: str,
+    peer_id: Optional[str] = None,
+    name: Optional[str] = None,
+    role: Optional[str] = None,
+    color: Optional[str] = None,
+):
+    """Real-time collaborative editing presence and advisory locking hub."""
+    effective_peer_id = peer_id or f"peer_{uuid.uuid4().hex[:8]}"
+    effective_name = name or "Collaborator"
+    effective_role = role or "Author"
+    effective_color = color or "#6366f1"
+
+    peer = await session_hub.connect(
+        websocket=websocket,
+        project_id=project_id,
+        peer_id=effective_peer_id,
+        name=effective_name,
+        role=effective_role,
+        color=effective_color,
+    )
+    try:
+        while True:
+            data = await websocket.receive_json()
+            await session_hub.handle_message(project_id, effective_peer_id, data)
+    except WebSocketDisconnect:
+        await session_hub.disconnect(project_id, effective_peer_id)
+    except Exception as exc:
+        await session_hub.disconnect(project_id, effective_peer_id)
+
+
 

@@ -175,6 +175,10 @@ export interface Chapter {
   blocks: BlockNode[];
   align?: 'left' | 'center' | 'right' | 'justify' | null;
   line_height?: number | null;
+  synopsis?: string | null;
+  pov_character?: string | null;
+  color_label?: string | null;
+  status?: string | null;
 }
 
 export interface Metadata {
@@ -192,6 +196,7 @@ export interface Metadata {
   publisher_logo?: string | null;
   series_name?: string | null;
   series_number?: string | null;
+  series_total?: string | null;
   cover_image?: string | null;
   back_cover_image?: string | null;
   description?: string | null;
@@ -240,6 +245,58 @@ export interface StyleConfig {
   first_paragraph_style?: string;
   header_content_verso?: string;
   header_content_recto?: string;
+  // Typography controls (FEAT-004, FEAT-016)
+  widow_prevention?: boolean;
+  orphan_prevention?: boolean;
+  widows_cost?: number;
+  orphans_cost?: number;
+  hyphenate?: boolean;
+  hyphenate_lang?: string;
+  direction?: 'ltr' | 'rtl';
+}
+
+export interface ChapterReadingStat {
+  chapter_index: number;
+  title: string;
+  word_count: number;
+  reading_time_minutes: number;
+  flesch_reading_ease: number;
+  grade_level: number;
+  dialogue_percent: number;
+  narrative_percent: number;
+}
+
+export interface ReadingAnalytics {
+  status: string;
+  total_words: number;
+  total_characters: number;
+  total_sentences: number;
+  total_paragraphs: number;
+  reading_time: {
+    average_wpm: number;
+    minutes: number;
+    formatted: string;
+    slow_audiobook_minutes: number;
+    fast_skim_minutes: number;
+  };
+  readability: {
+    flesch_reading_ease: number;
+    flesch_kincaid_grade: number;
+    reading_level_label: string;
+    target_audience: string;
+  };
+  dialogue_narrative: {
+    dialogue_words: number;
+    narrative_words: number;
+    dialogue_percent: number;
+    narrative_percent: number;
+  };
+  vocabulary: {
+    unique_words: number;
+    type_token_ratio: number;
+    lexical_diversity_percent: number;
+  };
+  chapters: ChapterReadingStat[];
 }
 
 export interface TOCItem {
@@ -249,9 +306,143 @@ export interface TOCItem {
   level: number;
 }
 
+export interface CharacterEntry {
+  id: string;
+  name: string;
+  role?: string;
+  notes?: string;
+  tags?: string[];
+  traits?: string[];
+  image?: string | null;
+}
+
+export interface LocationEntry {
+  id: string;
+  name: string;
+  desc?: string;
+  tags?: string[];
+}
+
+export interface PlotThreadEntry {
+  id: string;
+  title: string;
+  notes?: string;
+  status: 'active' | 'resolved' | 'abandoned' | string;
+}
+
+export interface StoryBible {
+  characters: CharacterEntry[];
+  locations: LocationEntry[];
+  plot_threads: PlotThreadEntry[];
+  scratchpad: string;
+}
+
 export interface BookAST {
   metadata: Metadata;
   styling: StyleConfig;
   chapters: Chapter[];
   toc: TOCItem[];
+  story_bible?: StoryBible;
 }
+
+// Phase 5 Types: Wrap Cover Studio, POD Packager, Real-Time Collaboration
+export interface CoverDimensions {
+  trim_size: string;
+  trim_width: number;
+  trim_height: number;
+  spine_width: number;
+  spine_width_mm: number;
+  total_width: number;
+  total_height: number;
+  bleed: number;
+  hinge_margin: number;
+  wrap_margin: number;
+  back_cover_x: number;
+  spine_x: number;
+  front_cover_x: number;
+  spine_right_x: number;
+  barcode_box: {
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+  };
+  text_safety_margin: number;
+  can_have_spine_text: boolean;
+}
+
+export interface CoverConfig {
+  title: string;
+  subtitle?: string;
+  author: string;
+  blurb?: string;
+  author_bio?: string;
+  publisher?: string;
+  isbn?: string;
+  trim_size: string;
+  page_count: number;
+  paper_type: string;
+  binding: string;
+  background_color: string;
+  spine_color?: string;
+  show_guides?: boolean;
+}
+
+export interface PreflightCheckItem {
+  check: string;
+  title: string;
+  message: string;
+  details?: string;
+}
+
+export interface DistributionAuditReport {
+  status: 'passed' | 'warning' | 'failed';
+  compliance_score: number;
+  estimated_pages: number;
+  errors: PreflightCheckItem[];
+  warnings: PreflightCheckItem[];
+  passed: PreflightCheckItem[];
+  metadata_summary: {
+    title: string;
+    author: string;
+    isbn_print?: string;
+    trim_size: string;
+  };
+  cover_dimensions: CoverDimensions;
+}
+
+export interface CollaborationPeer {
+  peer_id: string;
+  name: string;
+  role: string;
+  color: string;
+  active_chapter_id?: string | null;
+  joined_at: number;
+}
+
+export interface ChapterLockInfo {
+  peer_id: string;
+  name: string;
+  color: string;
+  acquired_at: number;
+}
+
+export interface CollaborationActivityEvent {
+  id: string;
+  actor_name: string;
+  actor_color: string;
+  action: string;
+  timestamp: number;
+}
+
+export interface CollaborationChatMessage {
+  id: string;
+  peer_id: string;
+  name: string;
+  role: string;
+  color: string;
+  text: string;
+  timestamp: number;
+}
+
+

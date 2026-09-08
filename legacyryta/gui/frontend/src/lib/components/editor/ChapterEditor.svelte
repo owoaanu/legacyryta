@@ -21,6 +21,24 @@
   let focusSpotlight = $state(false);
   let storyBibleOpen = $state(false);
 
+  // Chapter Header Image State
+  let headerImageFileInput: HTMLInputElement;
+
+  function handleHeadingImageUpload(e: Event) {
+    const file = (e.target as HTMLInputElement).files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const src = ev.target?.result as string;
+      if (src) {
+        astStore.updateChapterHeadingImage(cIdx, src);
+        uiStore.showToast('Chapter header art attached', 'success');
+      }
+    };
+    reader.readAsDataURL(file);
+    (e.target as HTMLInputElement).value = '';
+  }
+
   // Drag and Drop States
   let draggedBlockIndex = $state<number | null>(null);
   let dropTargetIndex = $state<number | null>(null);
@@ -144,8 +162,42 @@
       bind:this={editorContainer}
     >
       {#if chapter}
-        <div class="fluid-canvas" style:font-family="'{styling.font_body || 'EB Garamond'}', serif">
+        <div
+          class="fluid-canvas"
+          style:font-family="'{styling.font_body || 'EB Garamond'}', serif"
+          dir={styling.direction || 'ltr'}
+        >
           <!-- Chapter Metadata Card -->
+          <input
+            type="file"
+            accept="image/*"
+            bind:this={headerImageFileInput}
+            style="display:none;"
+            onchange={handleHeadingImageUpload}
+          />
+
+          {#if chapter.heading_image}
+            <div class="heading-art-container">
+              <img src={chapter.heading_image} alt="Chapter Header Art" class="heading-art-img" />
+              <div class="heading-art-overlay">
+                <button
+                  class="btn btn-secondary btn-xs"
+                  onclick={() => headerImageFileInput.click()}
+                  title="Change Header Art"
+                >
+                  <i class="ti ti-photo-edit"></i> Change
+                </button>
+                <button
+                  class="btn btn-secondary btn-xs btn-danger-hover"
+                  onclick={() => astStore.updateChapterHeadingImage(cIdx, null)}
+                  title="Remove Header Art"
+                >
+                  <i class="ti ti-trash"></i>
+                </button>
+              </div>
+            </div>
+          {/if}
+
           <div class="section-meta-strip">
             <div style="display:flex; align-items:center; gap:8px; width:100%;">
               <select
@@ -190,13 +242,26 @@
               />
             </div>
 
-            <input
-              type="text"
-              class="chapter-subtitle-input"
-              value={chapter.subtitle || ''}
-              oninput={(e) => astStore.updateChapterSubtitle(cIdx, (e.target as HTMLInputElement).value)}
-              placeholder="Subtitle / Chapter Part (optional)..."
-            />
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <input
+                type="text"
+                class="chapter-subtitle-input"
+                style="flex:1;"
+                value={chapter.subtitle || ''}
+                oninput={(e) => astStore.updateChapterSubtitle(cIdx, (e.target as HTMLInputElement).value)}
+                placeholder="Subtitle / Chapter Part (optional)..."
+              />
+              {#if !chapter.heading_image}
+                <button
+                  class="heading-art-trigger-btn"
+                  onclick={() => headerImageFileInput.click()}
+                  title="Add decorative heading art / ornament image for this chapter (renders in PDF & EPUB)"
+                >
+                  <i class="ti ti-photo-plus"></i>
+                  <span>Header Art</span>
+                </button>
+              {/if}
+            </div>
           </div>
 
           <!-- Blocks List -->
@@ -326,6 +391,59 @@
     min-height: 80vh;
     height: fit-content;
     box-sizing: border-box;
+  }
+
+  .heading-art-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 12px;
+    padding: 10px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px dashed var(--border-color);
+  }
+
+  .heading-art-img {
+    max-height: 120px;
+    max-width: 45%;
+    object-fit: contain;
+    border-radius: 4px;
+  }
+
+  .heading-art-overlay {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: flex;
+    gap: 4px;
+    opacity: 0.8;
+    transition: opacity 0.15s;
+  }
+
+  .heading-art-container:hover .heading-art-overlay {
+    opacity: 1;
+  }
+
+  .heading-art-trigger-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: transparent;
+    border: 1px dashed var(--border-color);
+    border-radius: 4px;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    padding: 3px 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .heading-art-trigger-btn:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: rgba(197, 160, 89, 0.08);
   }
 
   .section-meta-strip {

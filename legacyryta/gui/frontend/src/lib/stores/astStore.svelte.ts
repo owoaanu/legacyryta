@@ -1,5 +1,5 @@
 import type { BookAST, Chapter, BlockNode, Metadata, StyleConfig, SectionType } from '../types';
-import { fetchAutosave, saveAutosave, fetchPresets, fetchFonts } from './api';
+import { fetchAutosave, saveAutosave, fetchPresets, fetchFonts, polishTypographyApi } from './api';
 import { uiStore } from './uiStore.svelte';
 
 export function createBlankAST(): BookAST {
@@ -48,6 +48,12 @@ export function createBlankAST(): BookAST {
       first_paragraph_style: "normal",
       header_content_verso: "title",
       header_content_recto: "chapter",
+      widow_prevention: true,
+      orphan_prevention: true,
+      widows_cost: 100,
+      orphans_cost: 100,
+      hyphenate: true,
+      hyphenate_lang: "en",
     },
     chapters: [
       {
@@ -60,7 +66,13 @@ export function createBlankAST(): BookAST {
         ]
       }
     ],
-    toc: []
+    toc: [],
+    story_bible: {
+      characters: [],
+      locations: [],
+      plot_threads: [],
+      scratchpad: ""
+    }
   };
 }
 
@@ -140,7 +152,21 @@ export function createDefaultAST(): BookAST {
         ]
       }
     ],
-    toc: []
+    toc: [],
+    story_bible: {
+      characters: [
+        { id: '1', name: 'Protagonist', role: 'Main Lead', notes: 'Determined, seeking the truth behind the ancient manuscript.', tags: ['Lead'] },
+        { id: '2', name: 'Mentor', role: 'Guide', notes: 'Wise scholar with knowledge of typographic secrets.', tags: ['Scholar'] }
+      ],
+      locations: [
+        { id: '1', name: 'The Royal Scriptorium', desc: 'Grand archive housing the oldest print scrolls.', tags: ['Archive'] },
+        { id: '2', name: 'The Whispering Spire', desc: 'A secluded tower where the guild master writes.', tags: ['Tower'] }
+      ],
+      plot_threads: [
+        { id: '1', title: 'The Lost Chapter', notes: 'Uncovering the missing 13th chapter of the manuscript.', status: 'active' }
+      ],
+      scratchpad: '### Chapter Scene Goals\n- Reveal the lost chapter mystery\n- Build tension before the third scene break\n- Key dialogue: "The typography speaks before the words are read."'
+    }
   };
 }
 
@@ -161,9 +187,21 @@ class ASTStore {
   redoStack = $state<string[]>([]);
   private lastSavedHash: string = '';
   private autosaveTimer: any = null;
+  private autosaveDebounceTimer: any = null;
   private typingSnapshotPending: boolean = false;
   private typingSnapshotTimer: any = null;
 
+  isDirty = $derived(JSON.stringify(this.ast) !== this.lastSavedHash);
+  autosaveStatusText = $derived.by(() => {
+    if (this.isAutosaving) return 'Saving...';
+    if (this.isDirty) return 'Unsaved changes';
+    if (this.lastSaved) {
+      const hours = this.lastSaved.getHours().toString().padStart(2, '0');
+      const mins = this.lastSaved.getMinutes().toString().padStart(2, '0');
+      return `Saved ${hours}:${mins}`;
+    }
+    return 'Saved';
+  });
   canUndo = $derived(this.undoStack.length > 0);
   canRedo = $derived(this.redoStack.length > 0);
   activeChapter = $derived(this.ast.chapters[this.activeChapterIndex] || null);
@@ -194,6 +232,18 @@ class ASTStore {
 
     this.activeChapterIndex = 0;
     this.lastSavedHash = JSON.stringify(this.ast);
+    if (typeof window !== 'undefined') {
+      window.addEventListener('beforeunload', () => {
+        const currentHash = JSON.stringify(this.ast);
+        if (currentHash !== this.lastSavedHash) {
+          try {
+            navigator.sendBeacon('/api/project/autosave', new Blob([JSON.stringify(this.ast)], { type: 'application/json' }));
+          } catch (e) {
+            // ignore
+          }
+        }
+      });
+    }
     this.startAutosaveLoop();
   }
 
@@ -252,6 +302,7 @@ class ASTStore {
       }
       this.redoStack = [];
     }
+    this.scheduleAutosave();
   }
 
   saveDebouncedTextSnapshot() {
@@ -264,6 +315,7 @@ class ASTStore {
       this.redoStack = [];
       this.typingSnapshotPending = true;
     }
+    this.scheduleAutosave();
     if (this.typingSnapshotTimer) clearTimeout(this.typingSnapshotTimer);
     this.typingSnapshotTimer = setTimeout(() => {
       this.typingSnapshotPending = false;
@@ -307,6 +359,16 @@ class ASTStore {
     this.activeChapterIndex = 0;
     this.activeBlockIndex = null;
     this.showWelcomeModal = false;
+    this.lastSavedHash = JSON.stringify(this.ast);
+    this.triggerAutosave();
+  }
+
+  selectChapter(idx: number) {
+    if (this.activeChapterIndex !== idx) {
+      this.triggerAutosave();
+      this.activeChapterIndex = idx;
+      this.activeBlockIndex = null;
+    }
   }
 
   updateMetadata<K extends keyof Metadata>(key: K, value: Metadata[K]) {
@@ -317,6 +379,120 @@ class ASTStore {
   updateStyling<K extends keyof StyleConfig>(key: K, value: StyleConfig[K]) {
     this.saveSnapshot();
     this.ast.styling[key] = value;
+  }
+
+  ensureStoryBible() {
+    if (!this.ast.story_bible) {
+      this.ast.story_bible = {
+        characters: [],
+        locations: [],
+        plot_threads: [],
+        scratchpad: ""
+      };
+    }
+  }
+
+  addCharacter(char?: Partial<CharacterEntry>) {
+    this.ensureStoryBible();
+    this.saveSnapshot();
+    const newChar: CharacterEntry = {
+      id: Date.now().toString(),
+      name: char?.name || 'New Character',
+      role: char?.role || 'Supporting',
+      notes: char?.notes || '',
+      tags: char?.tags || [],
+      traits: char?.traits || [],
+      image: char?.image || null
+    };
+    this.ast.story_bible!.characters = [...this.ast.story_bible!.characters, newChar];
+    this.scheduleAutosave();
+  }
+
+  updateCharacter(id: string, fields: Partial<CharacterEntry>) {
+    this.ensureStoryBible();
+    this.saveDebouncedTextSnapshot();
+    const chars = this.ast.story_bible!.characters;
+    const idx = chars.findIndex(c => c.id === id);
+    if (idx !== -1) {
+      Object.assign(chars[idx], fields);
+      this.scheduleAutosave();
+    }
+  }
+
+  deleteCharacter(id: string) {
+    this.ensureStoryBible();
+    this.saveSnapshot();
+    this.ast.story_bible!.characters = this.ast.story_bible!.characters.filter(c => c.id !== id);
+    this.scheduleAutosave();
+  }
+
+  addLocation(loc?: Partial<LocationEntry>) {
+    this.ensureStoryBible();
+    this.saveSnapshot();
+    const newLoc: LocationEntry = {
+      id: Date.now().toString(),
+      name: loc?.name || 'New Location',
+      desc: loc?.desc || '',
+      tags: loc?.tags || []
+    };
+    this.ast.story_bible!.locations = [...this.ast.story_bible!.locations, newLoc];
+    this.scheduleAutosave();
+  }
+
+  updateLocation(id: string, fields: Partial<LocationEntry>) {
+    this.ensureStoryBible();
+    this.saveDebouncedTextSnapshot();
+    const locs = this.ast.story_bible!.locations;
+    const idx = locs.findIndex(l => l.id === id);
+    if (idx !== -1) {
+      Object.assign(locs[idx], fields);
+      this.scheduleAutosave();
+    }
+  }
+
+  deleteLocation(id: string) {
+    this.ensureStoryBible();
+    this.saveSnapshot();
+    this.ast.story_bible!.locations = this.ast.story_bible!.locations.filter(l => l.id !== id);
+    this.scheduleAutosave();
+  }
+
+  addPlotThread(thread?: Partial<PlotThreadEntry>) {
+    this.ensureStoryBible();
+    this.saveSnapshot();
+    const newThread: PlotThreadEntry = {
+      id: Date.now().toString(),
+      title: thread?.title || 'New Plot Thread',
+      notes: thread?.notes || '',
+      status: thread?.status || 'active'
+    };
+    this.ast.story_bible!.plot_threads = [...this.ast.story_bible!.plot_threads, newThread];
+    this.scheduleAutosave();
+  }
+
+  updatePlotThread(id: string, fields: Partial<PlotThreadEntry>) {
+    this.ensureStoryBible();
+    this.saveDebouncedTextSnapshot();
+    const threads = this.ast.story_bible!.plot_threads;
+    const idx = threads.findIndex(t => t.id === id);
+    if (idx !== -1) {
+      Object.assign(threads[idx], fields);
+      this.scheduleAutosave();
+    }
+  }
+
+  deletePlotThread(id: string) {
+    this.ensureStoryBible();
+    this.saveSnapshot();
+    this.ast.story_bible!.plot_threads = this.ast.story_bible!.plot_threads.filter(t => t.id !== id);
+    this.scheduleAutosave();
+  }
+
+  updateScratchpad(text: string) {
+    this.ensureStoryBible();
+    this.saveDebouncedTextSnapshot();
+    this.ast.story_bible!.scratchpad = text;
+    this.scheduleAutosave();
   }
 
   applyPreset(presetKey: string) {
@@ -375,6 +551,49 @@ class ASTStore {
     }
   }
 
+  applyOutlineChapters(chapters: Array<{ title: string; subtitle?: string; synopsis?: string; sample_opening?: string }>) {
+    if (!chapters || chapters.length === 0) return;
+    this.saveSnapshot();
+    
+    // Find index to insert before back matter, or at the end
+    const backMatterTypes: SectionType[] = [
+      'appendix', 'bibliography', 'references', 'glossary', 'index',
+      'about_author', 'other_books', 'colophon'
+    ];
+    let insertIndex = this.ast.chapters.findIndex(ch => backMatterTypes.includes(ch.section_type));
+    if (insertIndex === -1) {
+      insertIndex = this.ast.chapters.length;
+    }
+
+    const firstNewIndex = insertIndex;
+    for (const chData of chapters) {
+      const newChapter: Chapter = {
+        title: chData.title || "Chapter",
+        subtitle: chData.subtitle || "",
+        section_type: "chapter",
+        use_dropcap: true,
+        blocks: [
+          {
+            type: "paragraph",
+            text: chData.sample_opening || "Begin writing here..."
+          }
+        ]
+      };
+      if (chData.synopsis) {
+        newChapter.blocks.unshift({
+          type: "callout",
+          title: "Chapter Synopsis & Beat",
+          body: chData.synopsis,
+          callout_type: "info"
+        } as any);
+      }
+      this.ast.chapters.splice(insertIndex, 0, newChapter);
+      insertIndex++;
+    }
+
+    this.selectChapter(firstNewIndex);
+  }
+
   deleteChapter(index: number) {
     if (this.ast.chapters.length <= 1) return;
     this.saveSnapshot();
@@ -421,6 +640,13 @@ class ASTStore {
     this.saveSnapshot();
     if (this.ast.chapters[index]) {
       this.ast.chapters[index].section_type = sectionType;
+    }
+  }
+
+  updateChapterHeadingImage(index: number, imageBase64OrPath: string | null) {
+    this.saveSnapshot();
+    if (this.ast.chapters[index]) {
+      this.ast.chapters[index].heading_image = imageBase64OrPath;
     }
   }
 
@@ -524,23 +750,55 @@ class ASTStore {
     this.activeBlockIndex = targetIndex;
   }
 
+  scheduleAutosave() {
+    if (this.autosaveDebounceTimer) clearTimeout(this.autosaveDebounceTimer);
+    this.autosaveDebounceTimer = setTimeout(() => {
+      this.triggerAutosave();
+    }, 1500);
+  }
+
+  async triggerAutosave() {
+    if (this.isAutosaving) return;
+    const currentHash = JSON.stringify(this.ast);
+    if (currentHash === this.lastSavedHash) return;
+
+    this.isAutosaving = true;
+    try {
+      const ok = await saveAutosave(this.ast);
+      if (ok) {
+        this.lastSavedHash = currentHash;
+        this.lastSaved = new Date();
+      }
+    } catch (e) {
+      console.error('Autosave failed:', e);
+    } finally {
+      this.isAutosaving = false;
+    }
+  }
+
+  async polishTypography() {
+    this.saveSnapshot();
+    try {
+      uiStore.setLoading(true);
+      const polished = await polishTypographyApi(this.ast);
+      if (polished) {
+        this.ast = polished;
+        this.scheduleAutosave();
+        uiStore.showToast('Polished manuscript typography with smart quotes & dashes!', 'success');
+      }
+    } catch (err: any) {
+      uiStore.showToast(err.message || 'Failed to polish typography', 'error');
+    } finally {
+      uiStore.setLoading(false);
+    }
+  }
+
   private startAutosaveLoop() {
     if (this.autosaveTimer) clearInterval(this.autosaveTimer);
-    this.autosaveTimer = setInterval(async () => {
-      const currentHash = JSON.stringify(this.ast);
-      if (currentHash !== this.lastSavedHash) {
-        this.isAutosaving = true;
-        try {
-          await saveAutosave(this.ast);
-          this.lastSavedHash = currentHash;
-          this.lastSaved = new Date();
-        } catch (e) {
-          console.error('Autosave failed:', e);
-        } finally {
-          this.isAutosaving = false;
-        }
-      }
-    }, 5000);
+    // Heartbeat check every 10s as a fallback to debounced autosave
+    this.autosaveTimer = setInterval(() => {
+      this.triggerAutosave();
+    }, 10000);
   }
 }
 
