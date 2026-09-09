@@ -28,6 +28,10 @@ echo " -> Node: $(node --version)"
 echo ""
 echo "[2/4] Compiling frontend assets..."
 cd "${FRONTEND_DIR}"
+if [ ! -d "${FRONTEND_DIR}/node_modules/@tauri-apps" ]; then
+    echo "Installing frontend dependencies..."
+    npm install
+fi
 npm run build
 
 # 3. Build Python Sidecar Binary
@@ -40,7 +44,23 @@ $PYTHON scripts/build_sidecar.py
 echo ""
 echo "[4/4] Building Tauri native installer and bundle..."
 cd "${FRONTEND_DIR}"
-npx tauri build
+
+if [[ "$OSTYPE" == "linux-gnu"* ]]; then
+    if ! pkg-config --exists webkit2gtk-4.1 2>/dev/null && ! pkg-config --exists webkit2gtk-4.0 2>/dev/null; then
+        echo "------------------------------------------------------------"
+        echo " Warning: Missing Linux system dev libraries for Tauri.    "
+        echo " Tauri requires WebKit2GTK and librsvg headers on Linux.   "
+        echo " To build locally on Ubuntu/Debian, please run:             "
+        echo "   sudo apt update && sudo apt install -y \\"
+        echo "     libwebkit2gtk-4.1-dev libgtk-3-dev librsvg2-dev \\"
+        echo "     libayatana-appindicator3-dev libssl-dev build-essential"
+        echo " (Note: In GitHub Actions CI/CD, these are installed automatically)"
+        echo "------------------------------------------------------------"
+        exit 1
+    fi
+fi
+
+npm run desktop:build
 
 echo ""
 echo "============================================================"
