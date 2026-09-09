@@ -1,7 +1,7 @@
 <script lang="ts">
   import { astStore } from '../../stores/astStore.svelte';
   import { uiStore, type CompileTarget } from '../../stores/uiStore.svelte';
-  import { compileBook, exportProject, importProject, parseManuscriptFile } from '../../stores/api';
+  import { compileAndSaveBook, exportProject, importProject, parseManuscriptFile } from '../../stores/api';
 
   let projectFileInput: HTMLInputElement;
   let manuscriptFileInput: HTMLInputElement;
@@ -20,15 +20,9 @@
     isBuilding = true;
     uiStore.setLoading(true, `Compiling ${uiStore.compileTarget.toUpperCase()}...`);
     try {
-      const blob = await compileBook(astStore.ast, uiStore.compileTarget);
-      const ext = uiStore.compileTarget === 'epub' ? 'epub' : 'pdf';
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `${astStore.ast.metadata.title || 'book'}_${uiStore.compileTarget}.${ext}`;
-      a.click();
-      URL.revokeObjectURL(url);
-      uiStore.showToast(`${uiStore.compileTarget.toUpperCase()} generated successfully!`, 'success');
+      const res = await compileAndSaveBook(astStore.ast, uiStore.compileTarget);
+      uiStore.openBuildCompleteModal(res);
+      uiStore.showToast(`${uiStore.compileTarget.toUpperCase()} compiled successfully!`, 'success');
     } catch (err: any) {
       uiStore.showToast(err.message || 'Build failed', 'error');
     } finally {

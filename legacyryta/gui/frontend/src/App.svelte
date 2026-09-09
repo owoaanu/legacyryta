@@ -22,6 +22,7 @@
   import ReaderSimulatorModal from './lib/components/preview/ReaderSimulatorModal.svelte';
   import CoverStudioModal from './lib/components/cover/CoverStudioModal.svelte';
   import DistributionBundleModal from './lib/components/distribution/DistributionBundleModal.svelte';
+  import BuildCompleteModal from './lib/components/modals/BuildCompleteModal.svelte';
   import CollaborationDrawer from './lib/components/collaboration/CollaborationDrawer.svelte';
   import AutoRecoveryBanner from './lib/components/layout/AutoRecoveryBanner.svelte';
 
@@ -110,6 +111,7 @@
 <ReaderSimulatorModal />
 <CoverStudioModal />
 <DistributionBundleModal />
+<BuildCompleteModal />
 <CollaborationDrawer />
 
 <!-- Loading Overlay -->

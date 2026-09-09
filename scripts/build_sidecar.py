@@ -136,6 +136,11 @@ def build_sidecar():
 
     # Copy to src-tauri/bin/<target-triple>
     print(f"Copying sidecar binary to {dest_path}...")
+    if os.path.exists(dest_path):
+        try:
+            os.remove(dest_path)
+        except Exception as e:
+            print(f"Note: Could not pre-remove {dest_path} ({e}), attempting direct copy...")
     shutil.copy2(built_binary, dest_path)
     os.chmod(dest_path, 0o755)
 

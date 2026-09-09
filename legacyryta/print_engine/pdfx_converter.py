@@ -35,13 +35,39 @@ def find_cmyk_icc_profile() -> str:
     # Return a fallback path (it will warn if not found at runtime)
     return "/usr/share/color/icc/colord/SWOP_TR005_coated_5.icc"
 
+import shutil
+
+class GhostscriptNotAvailableError(RuntimeError):
+    """Raised when Ghostscript executable or required ICC profile is not found."""
+    pass
+
+def get_ghostscript_executable() -> str | None:
+    """Returns the ghostscript executable name if found on system PATH."""
+    candidates = ["gswin64c", "gswin32c", "gs"] if sys.platform == "win32" else ["gs", "gswin64c"]
+    for candidate in candidates:
+        if shutil.which(candidate):
+            return candidate
+    return None
+
+def is_ghostscript_available() -> bool:
+    """Checks if a functional Ghostscript executable is available."""
+    return get_ghostscript_executable() is not None
+
 def convert_to_pdfx(input_pdf_path: str, output_pdf_path: str, title: str = "Book", author: str = "Author") -> str:
     """Converts a standard PDF to PDF/X-1a:2001 using Ghostscript."""
-    import shutil
-    
+    gs_executable = get_ghostscript_executable()
+    if not gs_executable:
+        raise GhostscriptNotAvailableError(
+            "Ghostscript executable ('gs' / 'gswin64c') was not found on PATH. "
+            "PDF/X-1a conversion was skipped."
+        )
+
     icc_profile_path = find_cmyk_icc_profile()
     if not os.path.exists(icc_profile_path):
-        print(f"Warning: Selected ICC Profile '{icc_profile_path}' does not exist on disk. Ghostscript may fail.", file=sys.stderr)
+        raise GhostscriptNotAvailableError(
+            f"No CMYK ICC profile found at '{icc_profile_path}'. "
+            "PDF/X-1a conversion was skipped."
+        )
 
     # Escape title and author for PostScript
     ps_title = title.replace("(", "\\(").replace(")", "\\)")

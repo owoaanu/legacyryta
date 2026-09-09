@@ -1,4 +1,8 @@
 import os
+import sys
+import re
+import subprocess
+import shutil
 import json
 import zipfile
 import io
@@ -22,7 +26,7 @@ from legacyryta.epub_engine.epub_builder import compile_epub
 from legacyryta.styles.presets import PRESETS, get_preset
 from legacyryta.parser.typography import polish_ast_typography
 
-from legacyryta.paths import get_fonts_dir, get_presets_path, get_autosave_path
+from legacyryta.paths import get_fonts_dir, get_presets_path, get_autosave_path, get_downloads_dir, get_build_dir, get_static_fonts_dir
 
 app = FastAPI(title="LegacyRyta Publications Engine API")
 
@@ -32,8 +36,19 @@ dist_assets = os.path.join(dist_dir, "assets")
 if os.path.exists(dist_assets):
     app.mount("/assets", StaticFiles(directory=dist_assets), name="assets")
 
-# Mount persistent fonts directory before static files directory
+# Synchronize bundled static fonts into persistent fonts_dir
 fonts_dir = get_fonts_dir()
+static_fonts_dir = get_static_fonts_dir()
+if os.path.exists(static_fonts_dir):
+    for font_file in glob.glob(os.path.join(static_fonts_dir, "*.*")):
+        dest_file = os.path.join(fonts_dir, os.path.basename(font_file))
+        if not os.path.exists(dest_file):
+            try:
+                shutil.copy2(font_file, dest_file)
+            except Exception:
+                pass
+
+# Mount persistent fonts directory before static files directory
 app.mount("/static/fonts", StaticFiles(directory=fonts_dir), name="fonts")
 
 # Mount static files directory
@@ -90,30 +105,65 @@ def read_index():
     raise HTTPException(status_code=404, detail="GUI index.html not found")
 
 
+def sanitize_filename(name: str) -> str:
+    """Sanitizes document title for safe filename generation across OS platforms."""
+    cleaned = re.sub(r'[<>:"/\\|?*\x00-\x1f]', '', name).strip()
+    cleaned = re.sub(r'\s+', '_', cleaned)
+    return cleaned or "manuscript"
+
+class SaveBuildRequest(BaseModel):
+    ast_data: BookAST
+    target: str = "print"
+    output_dir: Optional[str] = None
+    custom_filename: Optional[str] = None
+
+class SystemPathRequest(BaseModel):
+    filepath: Optional[str] = None
+    path: Optional[str] = None
+
+    def get_path(self) -> str:
+        return (self.filepath or self.path or "").strip()
+
 @app.post("/api/parse")
 async def parse_manuscript(file: UploadFile = File(...)):
-    """Uploads and parses a manuscript (.md or .docx) to return a unified BookAST."""
-    filename = file.filename.lower()
+    """Uploads and parses a manuscript (.md, .docx, or .txt) to return a unified BookAST."""
+    raw_name = file.filename or "manuscript.md"
+    filename = raw_name.lower()
     content = await file.read()
     
-    with tempfile.NamedTemporaryFile(delete=False, suffix=os.path.splitext(filename)[1]) as tmp:
+    ext = os.path.splitext(filename)[1]
+    if not ext:
+        ext = ".docx" if filename.endswith(".docx") else ".md"
+        
+    with tempfile.NamedTemporaryFile(delete=False, suffix=ext) as tmp:
         tmp.write(content)
         tmp_path = tmp.name
         
     try:
         if filename.endswith(".docx"):
             ast = parse_docx_to_ast(tmp_path)
-        elif filename.endswith((".md", ".markdown")):
+        elif filename.endswith((".md", ".markdown", ".txt")):
             ast = parse_markdown_to_ast(content.decode("utf-8", errors="ignore"))
         else:
-            raise HTTPException(status_code=400, detail="Unsupported file format. Please upload .md or .docx")
+            raise HTTPException(status_code=400, detail="Unsupported file format. Please upload .md, .docx, or .txt")
             
-        return ast.model_dump()
+        data = ast.model_dump()
+        # Guarantee top-level fields for reactive Svelte 5 frontend
+        if not data.get("story_bible"):
+            data["story_bible"] = {"characters": [], "locations": [], "plot_threads": [], "scratchpad": ""}
+        if not data.get("toc"):
+            data["toc"] = []
+        return data
+    except HTTPException:
+        raise
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Failed to parse manuscript: {str(e)}")
     finally:
         if os.path.exists(tmp_path):
-            os.remove(tmp_path)
+            try:
+                os.remove(tmp_path)
+            except OSError:
+                pass
 
 from legacyryta.print_engine.typst_builder import compile_pdf, compile_pdf_async, compile_typst_svg
 
@@ -128,7 +178,7 @@ def preview_typst_endpoint(ast_data: BookAST, target: str = "ecopy"):
 
 @app.post("/api/compile")
 async def compile_book(ast_data: BookAST, target: str = "print"):
-    """Compiles a BookAST JSON payload into a PDF (print/ecopy) or EPUB file."""
+    """Compiles a BookAST JSON payload into a PDF (print/ecopy) or EPUB file streaming response."""
     if target not in ("print", "ecopy", "epub"):
         raise HTTPException(status_code=400, detail="Invalid target. Must be 'print', 'ecopy', or 'epub'.")
         
@@ -159,7 +209,97 @@ async def compile_book(ast_data: BookAST, target: str = "print"):
         raise HTTPException(status_code=500, detail=f"Compilation error: {str(e)}")
     finally:
         if os.path.exists(tmp_path):
-            os.remove(tmp_path)
+            try:
+                os.remove(tmp_path)
+            except OSError:
+                pass
+
+@app.post("/api/compile/save")
+async def compile_and_save_book(
+    ast_data: BookAST,
+    target: str = "print",
+    filename: Optional[str] = None,
+    dest_dir: Optional[str] = None,
+):
+    """Compiles BookAST and saves the output directly to disk, returning absolute path & stats."""
+    if target not in ("print", "ecopy", "epub"):
+        raise HTTPException(status_code=400, detail="Invalid target. Must be 'print', 'ecopy', or 'epub'.")
+        
+    ext = "epub" if target == "epub" else "pdf"
+    save_dir = dest_dir if dest_dir and os.path.exists(dest_dir) else get_downloads_dir()
+    
+    title_sanitized = sanitize_filename(ast_data.metadata.title or "Book")
+    if filename:
+        save_filename = filename
+        if not save_filename.endswith(f".{ext}"):
+            save_filename = f"{save_filename}.{ext}"
+    else:
+        save_filename = f"{title_sanitized}_{target}.{ext}"
+        
+    dest_path = os.path.join(save_dir, save_filename)
+    
+    try:
+        if target == "epub":
+            compile_epub(ast_data, dest_path)
+        else:
+            await compile_pdf_async(ast_data, dest_path, target=target)
+            
+        size_bytes = os.path.getsize(dest_path) if os.path.exists(dest_path) else 0
+        return {
+            "status": "success",
+            "filename": save_filename,
+            "filepath": dest_path,
+            "size_bytes": size_bytes,
+            "target": target,
+            "dest_dir": save_dir
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Compilation and save failed: {str(e)}")
+
+@app.post("/api/system/open-file")
+def open_system_file(req: SystemPathRequest):
+    """Opens a file using the OS default application."""
+    target_path = req.get_path()
+    if not target_path or not os.path.exists(target_path):
+        raise HTTPException(status_code=404, detail=f"File not found: {target_path}")
+    try:
+        if sys.platform == "win32":
+            os.startfile(target_path)
+        elif sys.platform == "darwin":
+            subprocess.Popen(["open", target_path])
+        else:
+            subprocess.Popen(["xdg-open", target_path])
+        return {"status": "success", "opened": target_path}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Could not open file: {str(e)}")
+
+@app.post("/api/system/show-in-folder")
+def show_in_folder(req: SystemPathRequest):
+    """Reveals a file or directory in the system file manager."""
+    target = req.get_path()
+    if not target or not os.path.exists(target):
+        parent = os.path.dirname(target) if target else ""
+        if parent and os.path.exists(parent):
+            target = parent
+        else:
+            raise HTTPException(status_code=404, detail=f"Path not found: {target}")
+    try:
+        if sys.platform == "win32":
+            if os.path.isfile(target):
+                subprocess.Popen(["explorer.exe", f"/select,{os.path.normpath(target)}"])
+            else:
+                subprocess.Popen(["explorer.exe", os.path.normpath(target)])
+        elif sys.platform == "darwin":
+            if os.path.isfile(target):
+                subprocess.Popen(["open", "-R", target])
+            else:
+                subprocess.Popen(["open", target])
+        else:
+            folder = target if os.path.isdir(target) else os.path.dirname(target)
+            subprocess.Popen(["xdg-open", folder])
+        return {"status": "success", "revealed": target}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Could not show in folder: {str(e)}")
 
 
 @app.get("/api/presets")
@@ -220,6 +360,68 @@ def download_google_font_files(family_name: str, dest_dir: str):
                 with open(target_path, "wb") as f:
                     f.write(zip_ref.read(file_info.filename))
 
+def parse_font_filename(filename: str) -> tuple[str, str, str]:
+    """
+    Extracts (family, weight, style) from a font filename.
+    Handles google-webfonts-helper formats like:
+    eb-garamond-v33-latin-regular.ttf
+    eb-garamond-v33-latin-700italic.ttf
+    inter-v20-latin-600.ttf
+    cinzel-v26-latin-regular.ttf
+    or traditional font names like Roboto-Bold.ttf
+    """
+    base, _ = os.path.splitext(filename)
+    
+    # Check for google webfonts helper pattern: <slug>-v\d+-latin-<variant>
+    m = re.match(r"^([a-z0-9-]+?)(?:-v\d+)?(?:-[a-z0-9_]+)?-(regular|\d{3}(?:italic)?|bold(?:italic)?|italic|light|medium|semibold)$", base, re.IGNORECASE)
+    if m:
+        family_slug = m.group(1)
+        variant = m.group(2).lower()
+    else:
+        if "-" in base:
+            family_slug, variant = base.rsplit("-", 1)
+            variant = variant.lower()
+        else:
+            family_slug = base
+            variant = "regular"
+
+    known_families = {
+        "eb-garamond": "EB Garamond",
+        "inter": "Inter",
+        "cinzel": "Cinzel",
+        "cormorant-garamond": "Cormorant Garamond",
+        "jetbrains-mono": "JetBrains Mono",
+        "plus-jakarta-sans": "Plus Jakarta Sans",
+        "space-grotesk": "Space Grotesk",
+        "playfair-display": "Playfair Display",
+    }
+    family_slug_clean = family_slug.lower()
+    family_name = known_families.get(family_slug_clean, family_slug.replace("-", " ").title())
+
+    style = "italic" if "italic" in variant else "normal"
+    weight = "400"
+    num_match = re.search(r"(\d{3})", variant)
+    if num_match:
+        weight = num_match.group(1)
+    elif "black" in variant or "900" in variant:
+        weight = "900"
+    elif "extrabold" in variant or "800" in variant:
+        weight = "800"
+    elif "bold" in variant or "700" in variant:
+        weight = "700"
+    elif "semibold" in variant or "600" in variant:
+        weight = "600"
+    elif "medium" in variant or "500" in variant:
+        weight = "500"
+    elif "light" in variant or "300" in variant:
+        weight = "300"
+    elif "thin" in variant or "100" in variant:
+        weight = "100"
+    elif "regular" in variant:
+        weight = "400"
+
+    return family_name, weight, style
+
 def regenerate_fonts_css(fonts_dir: str):
     """Dynamically scans all custom fonts in the directory and writes fonts.css."""
     css_path = os.path.join(fonts_dir, "fonts.css")
@@ -228,21 +430,20 @@ def regenerate_fonts_css(fonts_dir: str):
     css_rules = []
     for path in font_files:
         filename = os.path.basename(path)
-        base, _ = os.path.splitext(filename)
-        weight = "normal"
-        style = "normal"
-        family = base
+        family, weight, style = parse_font_filename(filename)
+        slug = family.lower().replace(" ", "-")
         
-        if "-" in base:
-            family, variant = base.split("-", 1)
-            variant = variant.lower()
-            if "bold" in variant:
-                weight = "bold"
-            if "italic" in variant:
-                style = "italic"
-        
+        # Primary font-face for display family name
         css_rules.append(f"""@font-face {{
   font-family: '{family}';
+  src: url('/static/fonts/{filename}') format('truetype');
+  font-weight: {weight};
+  font-style: {style};
+}}""")
+        # Fallback alias for lowercase slug if different
+        if slug != family.lower():
+            css_rules.append(f"""@font-face {{
+  font-family: '{slug}';
   src: url('/static/fonts/{filename}') format('truetype');
   font-weight: {weight};
   font-style: {style};
@@ -260,12 +461,8 @@ def get_installed_fonts_list():
     families = set()
     for path in font_files:
         filename = os.path.basename(path)
-        base, _ = os.path.splitext(filename)
-        if "-" in base:
-            family, _ = base.split("-", 1)
-            families.add(family)
-        else:
-            families.add(base)
+        family, _, _ = parse_font_filename(filename)
+        families.add(family)
     return sorted(list(families))
 
 

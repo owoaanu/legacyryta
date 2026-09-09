@@ -445,4 +445,13 @@ export interface CollaborationChatMessage {
   timestamp: number;
 }
 
+export interface CompileSaveResponse {
+  status: string;
+  filename: string;
+  filepath: string;
+  size_bytes: number;
+  target: string;
+  dest_dir: string;
+}
+
 

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { astStore } from '../../stores/astStore.svelte';
   import { uiStore } from '../../stores/uiStore.svelte';
-  import { compileBook } from '../../stores/api';
+  import { compileAndSaveBook } from '../../stores/api';
 
   let query = $state('');
   let selectedIndex = $state(0);
@@ -16,14 +16,16 @@
       category: 'Build',
       icon: 'ti-file-type-pdf',
       action: async () => {
-        uiStore.showToast('Compiling Print PDF...', 'info');
-        const blob = await compileBook(astStore.ast, 'print');
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'book_print.pdf';
-        a.click();
-        URL.revokeObjectURL(url);
+        uiStore.setLoading(true, 'Compiling Print PDF...');
+        try {
+          const res = await compileAndSaveBook(astStore.ast, 'print');
+          uiStore.openBuildCompleteModal(res);
+          uiStore.showToast('Print PDF compiled successfully!', 'success');
+        } catch (err: any) {
+          uiStore.showToast(err.message || 'Build failed', 'error');
+        } finally {
+          uiStore.setLoading(false);
+        }
       }
     });
 

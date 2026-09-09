@@ -1,5 +1,7 @@
+import type { CompileSaveResponse } from '../types';
+
 export type RailPanelId = 'meta' | 'presets' | 'page' | 'typography' | 'paragraphs' | 'prefix' | null;
-export type ModalId = 'designer' | 'preflight' | 'snapshots' | 'preferences' | 'guide' | 'ai' | 'cropper' | 'house_style' | 'analytics' | 'reader_simulator' | 'cover_studio' | 'distribution' | null;
+export type ModalId = 'designer' | 'preflight' | 'snapshots' | 'preferences' | 'guide' | 'ai' | 'cropper' | 'house_style' | 'analytics' | 'reader_simulator' | 'cover_studio' | 'distribution' | 'build_complete' | null;
 export type ViewMode = 'split' | 'editor' | 'preview' | 'corkboard';
 export type CompileTarget = 'print' | 'ecopy' | 'epub';
 export type CropTarget = 'cover_image' | 'back_cover_image' | 'publisher_logo';
@@ -29,6 +31,7 @@ class UIStore {
   loadingText = $state<string>('Processing...');
   toast = $state<{ message: string; type: 'success' | 'error' | 'info'; id: number } | null>(null);
   collaborationOpen = $state<boolean>(false);
+  buildResult = $state<CompileSaveResponse | null>(null);
 
   cropper = $state<CropperState>({
     imageSrc: '',
@@ -83,6 +86,11 @@ class UIStore {
 
   closeModal() {
     this.activeModal = null;
+  }
+
+  openBuildCompleteModal(result: CompileSaveResponse) {
+    this.buildResult = result;
+    this.activeModal = 'build_complete';
   }
 
   openCropper(imageSrc: string, targetKey: CropTarget, title: string, isFreeform: boolean = false) {

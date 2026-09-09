@@ -1,4 +1,4 @@
-import type { BookAST, ReadingAnalytics, CoverDimensions, CoverConfig, DistributionAuditReport } from '../types';
+import type { BookAST, ReadingAnalytics, CoverDimensions, CoverConfig, DistributionAuditReport, CompileSaveResponse } from '../types';
 
 const API_BASE = '';
 
@@ -106,6 +106,52 @@ export async function compileBook(ast: BookAST, target: 'print' | 'ecopy' | 'epu
     throw new Error(err.detail || 'Compilation failed');
   }
   return await res.blob();
+}
+
+export async function compileAndSaveBook(
+  ast: BookAST,
+  target: 'print' | 'ecopy' | 'epub' = 'print',
+  customFilename?: string
+): Promise<CompileSaveResponse> {
+  const url = `${API_BASE}/api/compile/save?target=${target}${customFilename ? `&filename=${encodeURIComponent(customFilename)}` : ''}`;
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(ast),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: 'Compilation & save failed' }));
+    throw new Error(err.detail || 'Compilation & save failed');
+  }
+  return await res.json();
+}
+
+export async function openSystemFile(filepath: string): Promise<boolean> {
+  try {
+    const res = await fetch(`${API_BASE}/api/system/open-file`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ filepath }),
+    });
+    return res.ok;
+  } catch (err) {
+    console.error('Failed to open system file:', err);
+    return false;
+  }
+}
+
+export async function showInFolder(filepath: string): Promise<boolean> {
+  try {
+    const res = await fetch(`${API_BASE}/api/system/show-in-folder`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ filepath }),
+    });
+    return res.ok;
+  } catch (err) {
+    console.error('Failed to show file in folder:', err);
+    return false;
+  }
 }
 
 export async function exportProject(ast: BookAST): Promise<Blob> {

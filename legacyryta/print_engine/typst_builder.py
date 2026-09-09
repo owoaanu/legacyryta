@@ -7,7 +7,7 @@ from legacyryta.models.ast import BookAST, Chapter, BlockNode, Paragraph, Headin
 from legacyryta.print_engine.typst_ast import TypstDocument, TypstRaw, TypstHeading, TypstPageBreak, escape_typst_literal
 from legacyryta.parser.utils import int_to_roman, int_to_word
 from legacyryta.styles.presets import get_preset
-from legacyryta.paths import get_fonts_dir
+from legacyryta.paths import get_fonts_dir, get_build_dir, get_static_fonts_dir
 
 def escape_typst(text: str) -> str:
     """Escapes special characters in Typst text."""
@@ -936,9 +936,8 @@ def compile_pdf(ast: BookAST, output_pdf_path: str, target: str = "print") -> st
     """Compiles BookAST directly into a standard PDF at the given path."""
     import tempfile
     
-    # Create build directory in workspace to avoid absolute path resolution issues
-    build_dir = os.path.join(os.getcwd(), ".temp_build")
-    os.makedirs(build_dir, exist_ok=True)
+    # Create build directory in safe persistent location to avoid permission/resolution issues
+    build_dir = get_build_dir()
     
     # 1. Preprocess data URLs to temporary files inside build_dir
     temp_files, restoration_list = process_data_urls(ast, build_dir=build_dir)
@@ -953,9 +952,14 @@ def compile_pdf(ast: BookAST, output_pdf_path: str, target: str = "print") -> st
             f.write(markup)
             temp_typ_path = f.name
             
-        # Determine custom fonts directory in persistent folder
+        # Determine custom fonts directory in persistent folder and static fonts
+        font_paths = []
         custom_fonts_dir = get_fonts_dir()
-        font_paths = [custom_fonts_dir] if os.path.exists(custom_fonts_dir) else []
+        if os.path.exists(custom_fonts_dir):
+            font_paths.append(custom_fonts_dir)
+        static_fonts_dir = get_static_fonts_dir()
+        if os.path.exists(static_fonts_dir):
+            font_paths.append(static_fonts_dir)
 
         if target == "print":
             # Compile to a temporary raw PDF inside build_dir
@@ -963,9 +967,15 @@ def compile_pdf(ast: BookAST, output_pdf_path: str, target: str = "print") -> st
                 raw_pdf_path = raw_pdf.name
             try:
                 typst.compile(temp_typ_path, output=raw_pdf_path, font_paths=font_paths)
-                # Convert raw PDF to PDF/X-1a using Ghostscript
-                from legacyryta.print_engine.pdfx_converter import convert_to_pdfx
-                convert_to_pdfx(raw_pdf_path, output_pdf_path, ast.metadata.title, ast.metadata.author)
+                # Convert raw PDF to PDF/X-1a using Ghostscript if available
+                from legacyryta.print_engine.pdfx_converter import convert_to_pdfx, GhostscriptNotAvailableError
+                try:
+                    convert_to_pdfx(raw_pdf_path, output_pdf_path, ast.metadata.title, ast.metadata.author)
+                except (GhostscriptNotAvailableError, FileNotFoundError, RuntimeError) as gs_err:
+                    import shutil
+                    import sys
+                    print(f"Notice: PDF/X-1a conversion bypassed ({gs_err}). Using direct Typst PDF output.", file=sys.stderr)
+                    shutil.copyfile(raw_pdf_path, output_pdf_path)
             finally:
                 if os.path.exists(raw_pdf_path):
                     try:
@@ -1001,8 +1011,7 @@ def compile_typst_svg(ast: BookAST, target: str = "ecopy") -> List[str]:
     """Compiles BookAST directly into a list of pixel-perfect SVG page strings using Typst."""
     import tempfile
     
-    build_dir = os.path.join(os.getcwd(), ".temp_build")
-    os.makedirs(build_dir, exist_ok=True)
+    build_dir = get_build_dir()
     
     temp_files, restoration_list = process_data_urls(ast, build_dir=build_dir)
     temp_typ_path = None
@@ -1012,8 +1021,13 @@ def compile_typst_svg(ast: BookAST, target: str = "ecopy") -> List[str]:
             f.write(markup)
             temp_typ_path = f.name
             
+        font_paths = []
         custom_fonts_dir = get_fonts_dir()
-        font_paths = [custom_fonts_dir] if os.path.exists(custom_fonts_dir) else []
+        if os.path.exists(custom_fonts_dir):
+            font_paths.append(custom_fonts_dir)
+        static_fonts_dir = get_static_fonts_dir()
+        if os.path.exists(static_fonts_dir):
+            font_paths.append(static_fonts_dir)
         
         svg_res = typst.compile(temp_typ_path, format="svg", font_paths=font_paths)
         if isinstance(svg_res, list):

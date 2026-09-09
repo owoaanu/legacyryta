@@ -37,3 +37,23 @@ def get_autosave_path() -> str:
     """Returns persistent filepath for project autosave state."""
     return str(get_user_data_dir() / "autosave.json")
 
+def get_build_dir() -> str:
+    """Returns persistent, user-writable directory for temporary build assets."""
+    build_dir = get_user_data_dir() / "temp_build"
+    build_dir.mkdir(parents=True, exist_ok=True)
+    return str(build_dir)
+
+def get_downloads_dir() -> str:
+    """Returns the user's default Downloads folder."""
+    home = Path.home()
+    downloads = home / "Downloads"
+    if not downloads.exists():
+        downloads.mkdir(parents=True, exist_ok=True)
+    return str(downloads)
+
+def get_static_fonts_dir() -> str:
+    """Returns the bundled static fonts directory."""
+    static_fonts = Path(__file__).resolve().parent / "gui" / "static" / "fonts"
+    static_fonts.mkdir(parents=True, exist_ok=True)
+    return str(static_fonts)
+
